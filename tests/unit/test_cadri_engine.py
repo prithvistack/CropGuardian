@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from pipeline import cadri_engine
-from pipeline.cadri_engine import PRECAUTION_MIN_ER, PRECAUTION_MIN_PROB, compute_decision
+from pipeline.cadri_engine import DISEASE_METADATA, PRECAUTION_MIN_ER, PRECAUTION_MIN_PROB, compute_decision
 
 BASELINE = json.loads((Path(__file__).parent / "fixtures" / "cadri_spray_baseline.json").read_text())
 
@@ -99,6 +99,10 @@ def test_spray_and_healthy_classes_match_the_pre_change_engine(case) -> None:
     result = compute_decision(**case["kwargs"])
     # One deliberate wording change since: weather far from the optimum no longer "partially matches" it.
     result["reasoning"] = result["reasoning"].replace("are far from optimal", "partially match optimal")
+    # The Late Blight advice no longer recommends metalaxyl (see IMPROVEMENTS.md).
+    result["reasoning"] = result["reasoning"].replace(
+        DISEASE_METADATA["Tomato_Late_blight"]["treatment"],
+        "Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.")
     assert {key: result[key] for key in case["expected"]} == case["expected"]
     assert all(field in result for field in NEW_FIELDS)
     assert result["precautionary"] is False

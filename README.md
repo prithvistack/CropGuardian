@@ -14,7 +14,7 @@ YOLOv8 leaf detection  (src/cropguardian/inference/detector.py)
 EfficientNetV2-S classification  (src/cropguardian/inference/predictor.py)
       │  disease class + confidence
       ▼
-Grad-CAM  →  severity score Sv  (src/cropguardian/inference/gradcam.py)
+Grad-CAM heatmap  (src/cropguardian/inference/gradcam.py)  +  severity score Sv  (pipeline/severity.py)
       │
       ▼
 CADRI / EIL decision engine  (pipeline/cadri_engine.py)
@@ -30,10 +30,12 @@ Arduino bridge  (api/arduino_bridge.py)  →  car_4wd_serial.ino on the rover
 A parallel, independent flat-threshold engine (`pipeline/warehouse_engine.py`) watches stored-produce warehouse sensors and drives ventilation — separate from the field spray decision above.
 
 - **Detection → classification**: YOLOv8n locates leaves in a full-plant photo; each crop is classified into one of 15 classes (14 conditions + healthy) by a fine-tuned EfficientNetV2-S (98% on lab photos, lower in the field; see [Model performance](#model-performance)).
-- **Explainability & severity**: Grad-CAM produces a heatmap per leaf, reduced to a severity score `Sv`.
+- **Explainability & severity**: Grad-CAM shows where the model looked. The severity score `Sv` is the discoloured share of the leaf, an estimate not yet checked against hand-outlined leaves.
 - **Decision engine**: `pipeline/cadri_engine.py` computes an environmental-risk-aware CADRI score and compares it against an Economic Injury Level (EIL) derived from treatment cost vs. prevented yield loss, per disease. Ambiguous predictions (low confidence, narrow top-2 gap) are flagged for manual inspection instead of an automated spray decision.
 - **Actuation**: decisions are translated into spray/fan commands and sent to the rover's microcontroller over a serial bridge, with per-tier cooldowns to avoid re-triggering a spray on every sensor report.
 - **Dashboard**: a React SPA (`cropguardian/`) serves as the operator UI — live sensor readings, manual photo upload, camera-feed analysis, rover driving controls, spray history, and a disease library.
+
+Changes backed by published sources are listed in [IMPROVEMENTS.md](IMPROVEMENTS.md). Speaker notes for a four-person presentation are in `presentation/`.
 
 ## Repository structure
 

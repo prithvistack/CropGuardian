@@ -357,7 +357,7 @@ const ACTUAL_WET_RAW = 380;
 const DEFAULT_SETTINGS = {
   soilThreshold: 55,
   tempThreshold: 18,
-  humidityThreshold: 90,
+  humidityThreshold: 95,
   confidenceThreshold: 90,
   cooldownSec: 45,
   sprayDurationSec: 3,
@@ -1112,7 +1112,7 @@ function DashboardView({ telemetry, overdoseLocked, cooldownRemaining, activityL
             <p className="text-sm text-amber-700 mt-0.5">
               {warehouseStatus?.reasons?.map(r =>
                 r === "temperature_high" ? "Temperature exceeds 25°C." :
-                r === "humidity_high" ? "Humidity exceeds 70%." :
+                r === "humidity_high" ? "Humidity exceeds 95%." :
                 r === "gas_high" ? "Gas level elevated." : r
               ).join(" ")} Fan activated automatically.
             </p>
@@ -1801,8 +1801,8 @@ function deriveStorageConclusion(latest) {
     notes.push("Temperature is within safe range for tomato storage.");
   }
 
-  if (latest.humidity > 70) {
-    notes.push("Humidity above 70% — risk of mold and fungal growth. Fan activated for ventilation.");
+  if (latest.humidity > 95) {
+    notes.push("Humidity above 95% — risk of mold and fungal growth. Fan activated for ventilation.");
     status = "Attention needed"; tone = "amber";
   } else {
     notes.push("Humidity is within the safe range for post-harvest storage.");
@@ -1843,7 +1843,7 @@ function StorageMonitoringView({ telemetry, warehouseStatus }) {
             ? "Temperature exceeds 25°C — fan activated to prevent rapid spoilage and ripening."
             : "Temperature is within safe range for tomato storage.",
           warehouseStatus.status.humidity === "critical"
-            ? "Humidity above 70% — risk of mold and fungal growth. Fan activated for ventilation."
+            ? "Humidity above 95% — risk of mold and fungal growth. Fan activated for ventilation."
             : "Humidity is within the safe range for post-harvest storage.",
           warehouseStatus.status.gas === "critical"
             ? "Gas level elevated — ventilation triggered to clear air accumulation."
@@ -2811,7 +2811,7 @@ function generateAssistantReply(text) {
     return "Elevated CO2 in the storage vault usually means ventilation isn't keeping up with produce respiration. Increase air exchange to avoid fermentation off-flavors and spoilage.";
   }
   if (q.includes("humidity")) {
-    return "Humidity above 90% in storage raises mold and bacterial rot risk. Below 80%, produce can shrivel. Aim to keep it in the 80–90% band.";
+    return "Store tomatoes at 90–95% humidity. Drier air makes them lose water and shrivel; above 95%, condensation raises mold and rot risk.";
   }
   if (q.includes("water") || q.includes("moisture") || q.includes("irrigat")) {
     return "When soil moisture drops below the configured threshold, the system runs a short clean water irrigation cycle automatically. You can adjust the trigger point in Settings.";
@@ -3176,9 +3176,9 @@ export default function CropGuardianAI() {
     temperature: 24.6,
     humidity: 74.2,
     gas_level: 42.0,
-    fan_action: "FAN_ON",
-    reasons: ["humidity_high"],
-    status: { temperature: "optimal", humidity: "critical", gas: "optimal" },
+    fan_action: "FAN_OFF",
+    reasons: [],
+    status: { temperature: "optimal", humidity: "optimal", gas: "optimal" },
     serial_connected: true,
   });
   const [overdoseLocked, setOverdoseLocked] = useState(false);

@@ -9,7 +9,9 @@ a scored model.
 from __future__ import annotations
 
 TEMP_THRESHOLD = 25.0  # deg C
-HUMIDITY_THRESHOLD = 70.0  # %
+# Tomatoes are stored at 90-95% RH (Univ. of Maine Extension Bulletin #4135, from
+# USDA Agriculture Handbook 66), so only air wetter than that needs the fan.
+HUMIDITY_THRESHOLD = 95.0  # %
 GAS_THRESHOLD = 60.0  # %
 
 

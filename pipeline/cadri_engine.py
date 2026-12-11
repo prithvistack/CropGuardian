@@ -115,6 +115,9 @@ SV_MINOR = 0.10
 CONF_STRONG = 0.80
 ASI_RELEVANCE_WEAK = 1.0
 ASI_RELEVANCE_STRONG = 0.5
+# Wet weather favours these diseases (UConn Extension IPM, "Forecasting Models to Time
+# Tomato Fungicides"), so waterlogging hours must not lower their risk score.
+WET_FAVOURED = frozenset({"Tomato_Early_blight", "Tomato_Septoria_leaf_spot"})
 ASI_NOTE_MIN = 0.2   # advisory/healthy results mention stress when ASI >= this
 # Used only if a config entry lacks "high_harm".
 FALLBACK_HIGH_HARM = frozenset({"Tomato_Late_blight", "Tomato_Early_blight"})
@@ -144,7 +147,7 @@ DISEASE_METADATA = {
     "Tomato_Late_blight": {
         "display_name": "Late Blight",
         "scientific_name": "Phytophthora infestans",
-        "treatment": "Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+        "treatment": "Apply a late-blight fungicide (e.g. dimethomorph + mancozeb, following the label) immediately and remove infected foliage. Avoid relying on metalaxyl: most Indian strains tested resist it.",
     },
     "Tomato_Leaf_Mold": {
         "display_name": "Leaf Mold",
@@ -269,6 +272,15 @@ def asi_relevance(disease_class: str, confidence: float, sv: float, low_agreemen
         return 0.0
     weak = sv < SV_MINOR or confidence < CONF_STRONG or low_agreement
     return ASI_RELEVANCE_WEAK if weak else ASI_RELEVANCE_STRONG
+
+
+def discount_asi(disease_class: str, asi: dict) -> float | None:
+    """The stress index used for the CADRI discount: for WET_FAVOURED classes
+    the waterlogging share is left out."""
+    value, components = asi.get("asi"), asi.get("components")
+    if not value or disease_class not in WET_FAVOURED or not components:
+        return value
+    return min(value, sum(c["contribution"] for name, c in components.items() if name != "wet"))
 
 
 def _asi_fields(asi: dict | None, sensors_available: bool) -> dict:
@@ -422,7 +434,7 @@ def compute_decision(
     # spray / none. ASI discounts only "spray" classes, and only with sensors
     # (the vision-only path is unchanged).
     sv_used = select_sv(Sv, severity)
-    asi_value = asi.get("asi") if (asi and sensors_available) else None
+    asi_value = discount_asi(disease_class, asi) if (asi and sensors_available) else None
     relevance = None
     if params["action"] == "spray" and asi_value is not None:
         low_agreement = bool(severity.get("low_agreement")) if severity else False
@@ -440,6 +452,8 @@ def compute_decision(
             f"symptoms that look like disease, so the risk score was lowered by {1 - scale:.0%} "
             f"(CADRI {result['cadri_raw']:.1%} -> {result['cadri']:.1%})."
         )
+        if asi_value < asi["asi"]:
+            result["reasoning"] += " Waterlogging was not counted, because wet weather favours this disease."
         if raw["decision"] != result["decision"]:
             before, after = raw["decision"].replace("_", " "), result["decision"].replace("_", " ")
             result["reasoning"] += (
