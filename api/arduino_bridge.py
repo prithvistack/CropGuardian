@@ -41,7 +41,11 @@ from fastapi.responses import JSONResponse
 from PIL import Image
 from pydantic import BaseModel
 
-from pipeline.cadri_engine import compute_decision
+from pipeline.cadri_engine import compute_decision, needs_severity
+from pipeline.sensor_history import get_store
+from pipeline.explain import explanation_images
+from pipeline.severity import compute_severity
+from pipeline.stress_index import compute_asi
 from src.cropguardian.inference.pipeline import DiseasePipeline
 
 logger = logging.getLogger(__name__)
@@ -65,6 +69,8 @@ Command = Literal["SPRAY_OFF", "SPRAY_LIGHT", "SPRAY_MODERATE", "SPRAY_FULL", "F
 # missing environmental reading is never a reason to start spraying, only
 # ever to stop and flag for a human. sensors_unavailable is never actually
 # looked up here though -- /analyze skips send_command entirely in that case.
+# A precautionary light_spray (cadri_engine's precaution rule) is an ordinary
+# light_spray here: same command, same cooldown, same pump_state check.
 DECISION_TO_COMMAND: dict[str, Command] = {
     "full_spray": "SPRAY_FULL",
     "moderate_spray": "SPRAY_MODERATE",
@@ -73,9 +79,20 @@ DECISION_TO_COMMAND: dict[str, Command] = {
     "manual_inspection": "SPRAY_OFF",
     "sensors_unavailable": "SPRAY_OFF",
 }
+# Decisions that never send a relay command at all. "advisory" (pest, virus,
+# nutrient deficiency) is information for the farmer, not an actuation.
+NO_COMMAND_DECISIONS = {"sensors_unavailable", "advisory"}
+SPRAY_COMMANDS = {"SPRAY_LIGHT", "SPRAY_MODERATE", "SPRAY_FULL"}
 # Most urgent first, for picking one command when a photo contains several
 # leaves with different decisions.
-DECISION_PRIORITY = ["full_spray", "moderate_spray", "light_spray", "no_spray", "manual_inspection", "sensors_unavailable"]
+DECISION_PRIORITY = [
+    "full_spray", "moderate_spray", "light_spray", "advisory", "no_spray", "manual_inspection", "sensors_unavailable",
+]
+
+# Spray and advisory events go to their own logger (one JSON object per line)
+# so they can be routed/filtered separately from the bridge's connection logs,
+# and advisories are never counted as sprays.
+event_logger = logging.getLogger("cropguardian.events")
 
 SENSOR_FIELDS = ("temperature", "humidity", "soil_moisture", "gas_level", "fan_state", "pump_state")
 
@@ -161,6 +178,10 @@ class ArduinoBridge:
         self._stop_event.clear()
         self._reader_thread = threading.Thread(target=self._read_loop, daemon=True)
         self._reader_thread.start()
+        try:
+            get_store().start()
+        except Exception as exc:  # noqa: BLE001 -- history is optional; the bridge must start regardless
+            logger.warning("Sensor history unavailable: %s", exc)
 
     def stop(self) -> None:
         self._stop_event.set()
@@ -168,6 +189,10 @@ class ArduinoBridge:
             self._reader_thread.join(timeout=READ_TIMEOUT_SECONDS + 1)
         with self._serial_lock:
             self._disconnect()
+        try:
+            get_store().stop()  # writes the in-progress hour
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Could not flush sensor history: %s", exc)
 
     def _read_loop(self) -> None:
         # Raw recv() into a manual line buffer, rather than socket.makefile():
@@ -228,6 +253,15 @@ class ArduinoBridge:
                 if field in payload:
                     self._state[field] = payload[field]
             self._state["last_updated"] = datetime.now().isoformat(timespec="seconds")
+        # Hourly history for the Abiotic Stress Index: the raw line (not the
+        # cache, which keeps stale DHT values when a read fails). In-memory
+        # only -- the SQLite write happens on the history's own thread -- and
+        # never allowed to break this reader loop.
+        if isinstance(payload, dict):
+            try:
+                get_store().add_sample(payload)
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Sensor history sample dropped: %s", exc)
 
     def latest(self) -> dict:
         with self._state_lock:
@@ -286,6 +320,12 @@ class ArduinoBridge:
             except OSError as exc:
                 self._disconnect()
                 raise ConnectionError(f"Could not reach the Arduino router: {exc}") from exc
+        if command in SPRAY_COMMANDS:
+            # The relay log for sensor history: a pump run must not be mistaken for rain.
+            try:
+                get_store().add_pump_event()
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Could not record pump event: %s", exc)
 
 
 bridge = ArduinoBridge()
@@ -314,6 +354,33 @@ def post_command(request: CommandRequest) -> dict:
     except ConnectionError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {"status": "sent", "command": request.command}
+
+
+def _log_event(decision: dict, command_sent: str | None) -> str | None:
+    """Logs the analysis outcome as a "spray" or an "advisory" event (never
+    both) and returns that event type, or None for outcomes that are neither
+    (no_spray, manual_inspection, sensors_unavailable, or a spray command
+    that couldn't be delivered)."""
+    if decision["decision"] == "advisory":
+        event_type = "advisory"
+    elif command_sent in SPRAY_COMMANDS:
+        event_type = "spray"
+    else:
+        return None
+    event_logger.info(json.dumps({
+        "event": event_type,
+        "time": datetime.now().isoformat(timespec="seconds"),
+        "disease": decision["disease"],
+        "category": decision.get("category"),
+        "decision": decision["decision"],
+        "command": command_sent,
+        "precautionary": decision.get("precautionary", False),
+        "manual_inspection_recommended": decision.get("manual_inspection_recommended", False),
+        "confidence": decision["confidence"],
+        "top2_class": decision.get("top2_class"),
+        "top2_confidence": decision.get("top2_confidence"),
+    }))
+    return event_type
 
 
 def analyze_image(pil_image: Image.Image) -> dict:
@@ -346,19 +413,32 @@ def analyze_image(pil_image: Image.Image) -> dict:
         if not leaf_results:
             return {"leaves": [], "primary_decision": None, "command_sent": None, "sensors": sensors}
 
-        leaves = []
+        # Abiotic Stress Index from the sensor history; only meaningful with live
+        # sensors (compute_decision skips it otherwise). Never raises.
+        asi = compute_asi() if sensors_available else None
+
+        leaves, explanations = [], []
         for leaf in leaf_results:
-            top_probs = sorted(leaf.probabilities.values(), reverse=True)
-            top2_confidence = top_probs[1] if len(top_probs) > 1 else 0.0
+            ranked = sorted(leaf.probabilities.items(), key=lambda item: item[1], reverse=True)
+            top2_class, top2_confidence = ranked[1] if len(ranked) > 1 else (None, 0.0)
+            # Hybrid severity only for spray classes (advisory/healthy get null
+            # severity fields). Never raises: a bad crop comes back as
+            # leaf_mask_source="error" carrying the legacy Sv.
+            severity = (compute_severity(getattr(leaf, "crop", None), getattr(leaf, "heatmap", None),
+                                         legacy_sv=leaf.severity_score)
+                        if needs_severity(leaf.class_name) else None)
             decision = compute_decision(
                 disease_class=leaf.class_name,
                 confidence=leaf.class_confidence,
                 top2_confidence=top2_confidence,
+                top2_class=top2_class,
                 Sv=leaf.severity_score,
                 temperature=sensors["temperature"] if sensors_available else None,
                 humidity=sensors["humidity"] if sensors_available else None,
                 soil_moisture=sensors["soil_moisture"] if sensors_available else None,
                 air_quality=sensors["gas_level"] if sensors_available else None,
+                severity=severity,
+                asi=asi,
             )
             leaves.append(
                 {
@@ -367,10 +447,12 @@ def analyze_image(pil_image: Image.Image) -> dict:
                     **decision,
                 }
             )
+            explanations.append(explanation_images(getattr(leaf, "crop", None), getattr(leaf, "heatmap", None),
+                                                   with_affected_area=severity is not None))
 
         primary_decision = min(leaves, key=lambda leaf: DECISION_PRIORITY.index(leaf["decision"]))
         command_sent = None
-        if primary_decision["decision"] != "sensors_unavailable":
+        if primary_decision["decision"] not in NO_COMMAND_DECISIONS:
             command = DECISION_TO_COMMAND[primary_decision["decision"]]
             try:
                 bridge.send_command(command)
@@ -379,10 +461,13 @@ def analyze_image(pil_image: Image.Image) -> dict:
             except ConnectionError:
                 command_sent = None
 
+        event_type = _log_event(primary_decision, command_sent)
         return {
             "leaves": leaves,
+            "explanations": explanations,  # pictures, same order as "leaves"
             "primary_decision": primary_decision,
             "command_sent": command_sent,
+            "event_type": event_type,
             "sensors": sensors,
         }
     except Exception as exc:

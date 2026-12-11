@@ -33,3 +33,12 @@ datasets/tomato_leaf_detection/labels/
 
 # OS files
 .DS_Store
+
+# Sensor history databases (live and demo)
+/data/
+
+# Built by tools/build_cropguardian_v3.py --leaf-split
+datasets/cropguardian_v3_leaf/
+
+# Local fallback copies of trained models (large)
+model_backups/

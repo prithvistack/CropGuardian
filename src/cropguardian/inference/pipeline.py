@@ -25,6 +25,7 @@ class LeafResult:
     probabilities: dict[str, float]
     severity_score: float  # Sv, in [0, 1]
     heatmap: "object"  # np.ndarray, (IMG_SIZE, IMG_SIZE), for overlay/visualization by the caller
+    crop: "object" = None  # PIL.Image, the YOLO crop before the classifier's resize (pipeline/severity.py's input)
 
 
 class DiseasePipeline:
@@ -59,6 +60,7 @@ class DiseasePipeline:
                     probabilities=prediction.probabilities,
                     severity_score=gradcam.severity_score,
                     heatmap=gradcam.heatmap,
+                    crop=crop,
                 )
             )
         return results

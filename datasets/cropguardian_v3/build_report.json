@@ -1,0 +1,512 @@
+{
+  "seed": 42,
+  "counts": {
+    "Tomato_Bacterial_spot": {
+      "test_field|bangladesh|no": 57,
+      "test|bangladesh|no": 57,
+      "test|plantvillage|no": 214,
+      "train|bangladesh|no": 263,
+      "train|bangladesh|yes": 51,
+      "train|plantvillage|no": 1701,
+      "train|plantvillage|yes": 293,
+      "val|bangladesh|no": 56,
+      "val|plantvillage|no": 212
+    },
+    "Tomato_Early_blight": {
+      "test_field|bangladesh|no": 33,
+      "test_field|tomato_village|no": 50,
+      "test|bangladesh|no": 33,
+      "test|plantvillage|no": 100,
+      "test|tomato_village|no": 50,
+      "train|bangladesh|no": 161,
+      "train|bangladesh|yes": 31,
+      "train|plantvillage|no": 800,
+      "train|plantvillage|yes": 139,
+      "train|tomato_village|no": 347,
+      "train|tomato_village|yes": 59,
+      "val|bangladesh|no": 31,
+      "val|plantvillage|no": 100,
+      "val|tomato_village|no": 99
+    },
+    "Tomato_Late_blight": {
+      "test_field|bangladesh|no": 24,
+      "test_field|tomato_village|no": 92,
+      "test|bangladesh|no": 24,
+      "test|plantvillage|no": 192,
+      "test|tomato_village|no": 92,
+      "train|bangladesh|no": 116,
+      "train|bangladesh|yes": 18,
+      "train|plantvillage|no": 1519,
+      "train|plantvillage|yes": 266,
+      "train|tomato_village|no": 632,
+      "train|tomato_village|yes": 113,
+      "val|bangladesh|no": 24,
+      "val|plantvillage|no": 190,
+      "val|tomato_village|no": 180
+    },
+    "Tomato_Leaf_Mold": {
+      "test_field|bangladesh|no": 10,
+      "test|bangladesh|no": 10,
+      "test|plantvillage|no": 96,
+      "train|bangladesh|no": 46,
+      "train|bangladesh|yes": 9,
+      "train|plantvillage|no": 761,
+      "train|plantvillage|yes": 132,
+      "val|bangladesh|no": 10,
+      "val|plantvillage|no": 95
+    },
+    "Tomato_Septoria_leaf_spot": {
+      "test|plantvillage|no": 178,
+      "train|plantvillage|no": 1416,
+      "train|plantvillage|yes": 248,
+      "val|plantvillage|no": 177
+    },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "test_field|bangladesh|no": 48,
+      "test|bangladesh|no": 48,
+      "test|plantvillage|no": 169,
+      "train|bangladesh|no": 221,
+      "train|bangladesh|yes": 41,
+      "train|plantvillage|no": 1340,
+      "train|plantvillage|yes": 232,
+      "val|bangladesh|no": 48,
+      "val|plantvillage|no": 167
+    },
+    "Tomato__Target_Spot": {
+      "test|plantvillage|no": 141,
+      "train|plantvillage|no": 1123,
+      "train|plantvillage|yes": 197,
+      "val|plantvillage|no": 140
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "test_field|bangladesh|no": 62,
+      "test|bangladesh|no": 62,
+      "test|plantvillage|no": 322,
+      "train|bangladesh|no": 286,
+      "train|bangladesh|yes": 45,
+      "train|plantvillage|no": 2566,
+      "train|plantvillage|yes": 454,
+      "val|bangladesh|no": 61,
+      "val|plantvillage|no": 320
+    },
+    "Tomato__Tomato_mosaic_virus": {
+      "test|plantvillage|no": 38,
+      "train|plantvillage|no": 298,
+      "train|plantvillage|yes": 52,
+      "val|plantvillage|no": 37
+    },
+    "Tomato_healthy": {
+      "test_field|bangladesh|no": 16,
+      "test_field|tomato_village|no": 22,
+      "test|bangladesh|no": 16,
+      "test|plantvillage|no": 160,
+      "test|tomato_village|no": 22,
+      "train|bangladesh|no": 72,
+      "train|bangladesh|yes": 12,
+      "train|plantvillage|no": 1266,
+      "train|plantvillage|yes": 220,
+      "train|tomato_village|no": 151,
+      "train|tomato_village|yes": 29,
+      "val|bangladesh|no": 15,
+      "val|plantvillage|no": 159,
+      "val|tomato_village|no": 43
+    },
+    "Tomato_Leaf_Miner": {
+      "test_field|bangladesh|no": 79,
+      "test_field|tomato_village|no": 104,
+      "test|bangladesh|no": 79,
+      "test|tomato_village|no": 104,
+      "train|bangladesh|no": 366,
+      "train|bangladesh|yes": 62,
+      "train|tomato_village|no": 716,
+      "train|tomato_village|yes": 127,
+      "val|bangladesh|no": 78,
+      "val|tomato_village|no": 204
+    },
+    "Tomato_Nutrient_Deficiency": {
+      "test_field|tomato_village|no": 140,
+      "test|tomato_village|no": 140,
+      "train|tomato_village|no": 955,
+      "train|tomato_village|yes": 167,
+      "val|tomato_village|no": 273
+    },
+    "Tomato_Spotted_Wilt_Virus": {
+      "test_field|tomato_village|no": 53,
+      "test|tomato_village|no": 53,
+      "train|tomato_village|no": 361,
+      "train|tomato_village|yes": 63,
+      "val|tomato_village|no": 103
+    },
+    "Tomato_Insect_Damage": {
+      "test_field|bangladesh|no": 56,
+      "test|bangladesh|no": 56,
+      "train|bangladesh|no": 288,
+      "train|bangladesh|yes": 212,
+      "val|bangladesh|no": 57
+    },
+    "Tomato_Cercospora_Leaf_Mold": {
+      "test_field|bangladesh|no": 24,
+      "test|bangladesh|no": 24,
+      "train|bangladesh|no": 110,
+      "train|bangladesh|yes": 390,
+      "val|bangladesh|no": 24
+    }
+  },
+  "bangladesh_photos": {
+    "total_after_dedup": 2622,
+    "status": {
+      "detected": 2619,
+      "fallback_no_detection": 3
+    },
+    "status_by_class": {
+      "Tomato_Bacterial_spot": {
+        "detected": 376
+      },
+      "Tomato_Cercospora_Leaf_Mold": {
+        "detected": 156
+      },
+      "Tomato_Early_blight": {
+        "detected": 204
+      },
+      "Tomato_Insect_Damage": {
+        "detected": 333,
+        "fallback_no_detection": 3
+      },
+      "Tomato_Late_blight": {
+        "detected": 161
+      },
+      "Tomato_Leaf_Miner": {
+        "detected": 519
+      },
+      "Tomato_Leaf_Mold": {
+        "detected": 66
+      },
+      "Tomato_Spider_mites_Two_spotted_spider_mite": {
+        "detected": 307
+      },
+      "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+        "detected": 394
+      },
+      "Tomato_healthy": {
+        "detected": 103
+      }
+    },
+    "photos_per_split": {
+      "train": 1835,
+      "val": 392,
+      "test": 395
+    }
+  },
+  "augmentation": {
+    "Tomato_Bacterial_spot": {
+      "train_originals": 1964,
+      "augmented_added": 344,
+      "train_total": 2308,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.18,
+      "segment_failed": 0
+    },
+    "Tomato_Early_blight": {
+      "train_originals": 1308,
+      "augmented_added": 229,
+      "train_total": 1537,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.18,
+      "segment_failed": 3
+    },
+    "Tomato_Late_blight": {
+      "train_originals": 2267,
+      "augmented_added": 397,
+      "train_total": 2664,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.18,
+      "segment_failed": 0
+    },
+    "Tomato_Leaf_Mold": {
+      "train_originals": 807,
+      "augmented_added": 141,
+      "train_total": 948,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 0
+    },
+    "Tomato_Septoria_leaf_spot": {
+      "train_originals": 1416,
+      "augmented_added": 248,
+      "train_total": 1664,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.18,
+      "segment_failed": 0
+    },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "train_originals": 1561,
+      "augmented_added": 273,
+      "train_total": 1834,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 0
+    },
+    "Tomato__Target_Spot": {
+      "train_originals": 1123,
+      "augmented_added": 197,
+      "train_total": 1320,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.18,
+      "segment_failed": 0
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "train_originals": 2852,
+      "augmented_added": 499,
+      "train_total": 3351,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 2
+    },
+    "Tomato__Tomato_mosaic_virus": {
+      "train_originals": 298,
+      "augmented_added": 52,
+      "train_total": 350,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 0
+    },
+    "Tomato_healthy": {
+      "train_originals": 1489,
+      "augmented_added": 261,
+      "train_total": 1750,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.18,
+      "segment_failed": 0
+    },
+    "Tomato_Leaf_Miner": {
+      "train_originals": 1082,
+      "augmented_added": 189,
+      "train_total": 1271,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 0
+    },
+    "Tomato_Nutrient_Deficiency": {
+      "train_originals": 955,
+      "augmented_added": 167,
+      "train_total": 1122,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 0
+    },
+    "Tomato_Spotted_Wilt_Virus": {
+      "train_originals": 361,
+      "augmented_added": 63,
+      "train_total": 424,
+      "augmented_fraction_of_train": 0.149,
+      "augmented_per_original": 0.17,
+      "segment_failed": 1
+    },
+    "Tomato_Insect_Damage": {
+      "train_originals": 288,
+      "augmented_added": 212,
+      "train_total": 500,
+      "augmented_fraction_of_train": 0.424,
+      "augmented_per_original": 0.74,
+      "segment_failed": 5
+    },
+    "Tomato_Cercospora_Leaf_Mold": {
+      "train_originals": 110,
+      "augmented_added": 390,
+      "train_total": 500,
+      "augmented_fraction_of_train": 0.78,
+      "augmented_per_original": 3.55,
+      "segment_failed": 0
+    }
+  },
+  "skipped": [
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/1a69b38b-c4eb-42c4-9584-bcb14fb8db0c___GHLB2 Leaf 9011.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/val/Tomato_Late_blight/2c47b891-3c97-48f1-a2cc-5aa53d3a1148___GHLB2 Leaf 9011.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/3fae9c64-18f0-4a67-9f97-554248bb1bed___GHLB_PS Leaf 24 Day 16.jpg",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/val/Tomato_Late_blight/5de6da85-f8c4-48c4-b463-3e6bd78884cc___GHLB_PS Leaf 24 Day 16.jpg"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/bd4f09bd-ee85-4ab1-bce0-8cde3fdd7f1b___GHLB_PS Leaf 23.7 Day 13.jpg",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_Late_blight/48c55974-9fe9-4f4b-94f7-c8cd127d1e05___GHLB_PS Leaf 23.7 Day 13.jpg"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/e20107e7-137f-400e-817f-5dc4c58e5d70___GHLB2 Leaf 8677.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_Late_blight/5688ea99-c949-41d0-bbab-9cbf0ffb8bcd___GHLB2 Leaf 8677.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/e5d707cd-077c-43af-bda9-6138e516ff51___GHLB2 Leaf 8999.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_Late_blight/5f21282c-e2ef-4c4a-ace1-b5701fe7effc___GHLB2 Leaf 8999.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/d82b634e-9a19-497b-b698-aaf100d622a1___GHLB_PS Leaf 24 Day 13.jpg",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_Late_blight/861d8b00-57a4-46b0-b51a-09d102dbe119___GHLB_PS Leaf 24 Day 13.jpg"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/c1775bad-7c02-41fb-bb7d-f8df91d60ac3___GHLB_PS Leaf 23.5 Day 13.jpg",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/val/Tomato_Late_blight/98586693-fe1f-4ea0-8e27-4501b61cf09b___GHLB_PS Leaf 23.5 Day 13.jpg"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_Late_blight/d6e6897a-5083-4914-9903-804c5684a956___GHLB2 Leaf 102.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/test/Tomato_Late_blight/d81682aa-746b-4e07-af2b-52ebb6f4c017___GHLB2 Leaf 102.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_healthy/34c81c57-e1fa-49dd-a49d-34fe8b2385fe___GH_HL Leaf 466.1.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_healthy/068e324c-faf6-40d6-8f83-578907f1cac5___GH_HL Leaf 466.1.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_healthy/cfd491d6-4af5-4728-8f0e-0d330a07174a___GH_HL Leaf 482.2.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_healthy/1af0bfe1-4bcf-4b8b-be66-5d0953eb647e___GH_HL Leaf 482.2.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_healthy/505465db-407b-4e0a-8110-7479dad5261c___GH_HL Leaf 389.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_healthy/37203047-d8ba-43f7-b31e-d496c41c569c___GH_HL Leaf 389.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_healthy/d2ce7896-6fa4-45e6-96c5-d162da0e3e1c___GH_HL Leaf 220.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/train/Tomato_healthy/9662364c-aaba-45e3-b907-10792d60578c___GH_HL Leaf 220.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_healthy/a5de43e7-fc2f-4a14-a8e6-c0f2f94c84f1___GH_HL Leaf 434.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/test/Tomato_healthy/488feb1c-4b9f-44e7-8aa6-4103a9601f5f___GH_HL Leaf 434.JPG"
+    },
+    {
+      "path": "datasets/plantvillage_tomato/train/Tomato_healthy/e786ac89-29fe-47e3-b49e-b9a9ee7edd9d___GH_HL Leaf 342.1.JPG",
+      "reason": "PlantVillage exact duplicate of datasets/plantvillage_tomato/test/Tomato_healthy/37aad83b-7ff8-4b35-b3ed-fb8e0f54910b___GH_HL Leaf 342.1.JPG"
+    },
+    {
+      "path": "datasets/raw/tomato_village/Variant-a(Multiclass Classification)/train/Magnesium Deficiency/desktop.ini",
+      "reason": "not an image"
+    },
+    {
+      "path": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5593 2_%02d.jpg",
+      "reason": "Bangladesh exact duplicate of datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5593_%02d.jpg"
+    },
+    {
+      "path": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5594 2_%02d.jpg",
+      "reason": "Bangladesh exact duplicate of datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5594_%02d.jpg"
+    },
+    {
+      "path": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5595 2_%02d.jpg",
+      "reason": "Bangladesh exact duplicate of datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5595_%02d.jpg"
+    },
+    {
+      "path": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5596 2_%02d.jpg",
+      "reason": "Bangladesh exact duplicate of datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5596_%02d.jpg"
+    },
+    {
+      "path": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5597 2_%02d.jpg",
+      "reason": "Bangladesh exact duplicate of datasets/raw/Tomato leaf diseases/Tomato Leaf/Late Blight/IMG_5597_%02d.jpg"
+    }
+  ],
+  "failed": [],
+  "patch_bd_backgrounds": {
+    "seed": 42,
+    "bd_train_images": 2800,
+    "status": {
+      "replaced_augmented": 834,
+      "kept_blue": 279,
+      "replaced_original": 1678,
+      "segmentation_failed": 9
+    },
+    "background_kinds": {
+      "soil": 379,
+      "grey": 757,
+      "tv_field": 995,
+      "foliage": 381
+    },
+    "segmentation_failures": [
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/aug_003096.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000861.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/aug_003099.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000859.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/aug_003236.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000862.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000858.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000858.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000859.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000859.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000861.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000861.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000862.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000862.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000864.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato_Insect_Damage/bd_000864.jpg",
+        "class": "Tomato_Insect_Damage"
+      },
+      {
+        "new_path": "datasets/cropguardian_v3/train/Tomato__Tomato_YellowLeaf__Curl_Virus/bd_002276.jpg",
+        "segmented_source": "datasets/cropguardian_v3/train/Tomato__Tomato_YellowLeaf__Curl_Virus/bd_002276.jpg",
+        "class": "Tomato__Tomato_YellowLeaf__Curl_Virus"
+      }
+    ],
+    "field_test_counts": {
+      "test_field_tv": {
+        "Tomato_Early_blight": 50,
+        "Tomato_Late_blight": 92,
+        "Tomato_Leaf_Miner": 104,
+        "Tomato_Nutrient_Deficiency": 140,
+        "Tomato_Spotted_Wilt_Virus": 53,
+        "Tomato_healthy": 22
+      },
+      "test_field_bd": {
+        "Tomato_Bacterial_spot": 57,
+        "Tomato_Cercospora_Leaf_Mold": 24,
+        "Tomato_Early_blight": 33,
+        "Tomato_Insect_Damage": 56,
+        "Tomato_Late_blight": 24,
+        "Tomato_Leaf_Miner": 79,
+        "Tomato_Leaf_Mold": 10,
+        "Tomato_Spider_mites_Two_spotted_spider_mite": 48,
+        "Tomato__Tomato_YellowLeaf__Curl_Virus": 62,
+        "Tomato_healthy": 16
+      }
+    }
+  },
+  "deleted_images": [
+    {
+      "path": "datasets/cropguardian_v3/_removed/test/Tomato_Early_blight/bd_000572.jpg",
+      "source": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Early Blight/IMG_2651.jpg",
+      "reason": "no leaf in crop (paper strip); inspected and deleted 2026-12-11"
+    },
+    {
+      "path": "datasets/cropguardian_v3/_removed/test/Tomato_Early_blight/bd_000573.jpg",
+      "source": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Early Blight/IMG_2651.jpg",
+      "reason": "no leaf in crop (paper strip); inspected and deleted 2026-12-11"
+    },
+    {
+      "path": "datasets/cropguardian_v3/_removed/test_field_bd/Tomato_Early_blight/bd_000572.jpg",
+      "source": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Early Blight/IMG_2651.jpg",
+      "reason": "no leaf in crop (paper strip); inspected and deleted 2026-12-11"
+    },
+    {
+      "path": "datasets/cropguardian_v3/_removed/test_field_bd/Tomato_Early_blight/bd_000573.jpg",
+      "source": "datasets/raw/Tomato leaf diseases/Tomato Leaf/Early Blight/IMG_2651.jpg",
+      "reason": "no leaf in crop (paper strip); inspected and deleted 2026-12-11"
+    }
+  ]
+}

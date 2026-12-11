@@ -12,7 +12,9 @@ Run with: uvicorn api.main:app --reload --port 8000
 
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -22,13 +24,33 @@ from fastapi.staticfiles import StaticFiles
 from api.arduino_bridge import bridge, router as arduino_router
 from api.camera_router import router as camera_router
 from api.car_router import router as car_router
+from api.stress_router import router as stress_router
 from api.warehouse_router import router as warehouse_router
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent / "cropguardian" / "dist"
+EVENT_LOG_PATH = Path(__file__).resolve().parent.parent / "logs" / "events.jsonl"
+
+
+def setup_event_log(path: Path = EVENT_LOG_PATH) -> None:
+    """Writes the bridge's spray/advisory events to `path`, one JSON object per
+    line. Without a handler, INFO-level events are silently dropped."""
+    event_logger = logging.getLogger("cropguardian.events")
+    if event_logger.handlers:
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handler = RotatingFileHandler(path, maxBytes=1_000_000, backupCount=3)
+    except OSError as exc:  # e.g. read-only disk: the API must still start
+        logging.getLogger(__name__).warning("Event log unavailable: %s", exc)
+        return
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    event_logger.addHandler(handler)
+    event_logger.setLevel(logging.INFO)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    setup_event_log()
     bridge.start()
     yield
     bridge.stop()
@@ -60,6 +82,7 @@ app.include_router(arduino_router)
 app.include_router(warehouse_router, prefix="/warehouse")
 app.include_router(car_router, prefix="/car")
 app.include_router(camera_router, prefix="/camera")
+app.include_router(stress_router, prefix="/stress")
 
 # Must come last -- a catch-all mount at "/" would otherwise shadow every
 # API route registered above it. html=True serves index.html for any path

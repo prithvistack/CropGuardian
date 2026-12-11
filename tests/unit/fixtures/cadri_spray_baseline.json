@@ -1,0 +1,2690 @@
+[
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.6116,
+   "cadri": 0.5876,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 60% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Xanthomonas spp.. CADRI (58.8%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.6116,
+   "cadri": 0.3646,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 30% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Xanthomonas spp.. CADRI (36.5%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.6116,
+   "cadri": 0.2782,
+   "eil": 0.0823,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Bacterial Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.6116,
+   "cadri": 0.2315,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 5% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Xanthomonas spp.. CADRI (23.2%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.9283,
+   "cadri": 0.7412,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 60% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Xanthomonas spp.. CADRI (74.1%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.9283,
+   "cadri": 0.4913,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 30% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Xanthomonas spp.. CADRI (49.1%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.9283,
+   "cadri": 0.3653,
+   "eil": 0.0823,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Bacterial Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.9283,
+   "cadri": 0.3424,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 5% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Xanthomonas spp.. CADRI (34.2%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.1478,
+   "cadri": 0.3627,
+   "eil": 0.0823,
+   "decision": "full_spray",
+   "reasoning": "Bacterial Spot detected with 60% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Xanthomonas spp.. CADRI (36.3%) exceeds EIL (8.2%). Full spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.1478,
+   "cadri": 0.1791,
+   "eil": 0.0823,
+   "decision": "moderate_spray",
+   "reasoning": "Bacterial Spot detected with 30% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Xanthomonas spp.. CADRI (17.9%) exceeds EIL (8.2%). Moderate spray recommended. Apply a copper-based bactericide. Avoid overhead irrigation and working with wet foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.1478,
+   "cadri": 0.1506,
+   "eil": 0.0823,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Bacterial Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.1478,
+   "cadri": 0.0692,
+   "eil": 0.0823,
+   "decision": "no_spray",
+   "reasoning": "Bacterial Spot detected with 5% leaf area affected, but CADRI (6.9%) does not exceed EIL (8.2%) -- treatment cost would exceed the prevented yield loss. Continue monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Bacterial Spot detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Bacterial Spot detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Bacterial Spot detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Bacterial_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Bacterial Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Bacterial Spot detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.5474,
+   "cadri": 0.5565,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 60% leaf area affected. Temperature 18°C and humidity 92% partially match optimal conditions for Alternaria solani. CADRI (55.7%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.5474,
+   "cadri": 0.339,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 30% leaf area affected. Temperature 18°C and humidity 92% partially match optimal conditions for Alternaria solani. CADRI (33.9%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.5474,
+   "cadri": 0.2605,
+   "eil": 0.0713,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Early Blight' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.5474,
+   "cadri": 0.2091,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 5% leaf area affected. Temperature 18°C and humidity 92% partially match optimal conditions for Alternaria solani. CADRI (20.9%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 1.0,
+   "cadri": 0.776,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 60% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Alternaria solani. CADRI (77.6%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 1.0,
+   "cadri": 0.52,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 30% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Alternaria solani. CADRI (52.0%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 1.0,
+   "cadri": 0.385,
+   "eil": 0.0713,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Early Blight' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 1.0,
+   "cadri": 0.3675,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 5% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Alternaria solani. CADRI (36.7%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.1092,
+   "cadri": 0.344,
+   "eil": 0.0713,
+   "decision": "full_spray",
+   "reasoning": "Early Blight detected with 60% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Alternaria solani. CADRI (34.4%) exceeds EIL (7.1%). Full spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.1092,
+   "cadri": 0.1637,
+   "eil": 0.0713,
+   "decision": "moderate_spray",
+   "reasoning": "Early Blight detected with 30% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Alternaria solani. CADRI (16.4%) exceeds EIL (7.1%). Moderate spray recommended. Apply Mancozeb 2.5g/L on leaf undersides. Avoid overhead irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.1092,
+   "cadri": 0.14,
+   "eil": 0.0713,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Early Blight' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.1092,
+   "cadri": 0.0557,
+   "eil": 0.0713,
+   "decision": "no_spray",
+   "reasoning": "Early Blight detected with 5% leaf area affected, but CADRI (5.6%) does not exceed EIL (7.1%) -- treatment cost would exceed the prevented yield loss. Continue monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Early Blight detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Early Blight detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Early Blight detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Early_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Early Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Early Blight detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 1.0,
+   "cadri": 0.776,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 60% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Phytophthora infestans. CADRI (77.6%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 1.0,
+   "cadri": 0.52,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 30% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Phytophthora infestans. CADRI (52.0%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 1.0,
+   "cadri": 0.385,
+   "eil": 0.0442,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Late Blight' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 1.0,
+   "cadri": 0.3675,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 5% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Phytophthora infestans. CADRI (36.8%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.4207,
+   "cadri": 0.495,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 60% leaf area affected. Temperature 26°C and humidity 85% partially match optimal conditions for Phytophthora infestans. CADRI (49.5%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.4207,
+   "cadri": 0.2883,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 30% leaf area affected. Temperature 26°C and humidity 85% partially match optimal conditions for Phytophthora infestans. CADRI (28.8%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.4207,
+   "cadri": 0.2257,
+   "eil": 0.0442,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Late Blight' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.4207,
+   "cadri": 0.1647,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 5% leaf area affected. Temperature 26°C and humidity 85% partially match optimal conditions for Phytophthora infestans. CADRI (16.5%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.0199,
+   "cadri": 0.3007,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 60% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Phytophthora infestans. CADRI (30.1%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.0199,
+   "cadri": 0.128,
+   "eil": 0.0442,
+   "decision": "full_spray",
+   "reasoning": "Late Blight detected with 30% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Phytophthora infestans. CADRI (12.8%) exceeds EIL (4.4%). Full spray recommended. Apply a systemic fungicide (e.g. metalaxyl + mancozeb) immediately and remove infected foliage.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.0199,
+   "cadri": 0.1155,
+   "eil": 0.0442,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Late Blight' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.0199,
+   "cadri": 0.0245,
+   "eil": 0.0442,
+   "decision": "no_spray",
+   "reasoning": "Late Blight detected with 5% leaf area affected, but CADRI (2.4%) does not exceed EIL (4.4%) -- treatment cost would exceed the prevented yield loss. Continue monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Late Blight detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Late Blight detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Late Blight detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Late_blight",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Late Blight",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Late Blight detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.8159,
+   "cadri": 0.6867,
+   "eil": 0.1225,
+   "decision": "full_spray",
+   "reasoning": "Leaf Mold detected with 60% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Passalora fulva. CADRI (68.7%) exceeds EIL (12.3%). Full spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.8159,
+   "cadri": 0.4464,
+   "eil": 0.1225,
+   "decision": "full_spray",
+   "reasoning": "Leaf Mold detected with 30% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Passalora fulva. CADRI (44.6%) exceeds EIL (12.3%). Full spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.8159,
+   "cadri": 0.3344,
+   "eil": 0.1225,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Leaf Mold' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.8159,
+   "cadri": 0.3031,
+   "eil": 0.1225,
+   "decision": "moderate_spray",
+   "reasoning": "Leaf Mold detected with 5% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Passalora fulva. CADRI (30.3%) exceeds EIL (12.3%). Moderate spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.8514,
+   "cadri": 0.7039,
+   "eil": 0.1225,
+   "decision": "full_spray",
+   "reasoning": "Leaf Mold detected with 60% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Passalora fulva. CADRI (70.4%) exceeds EIL (12.3%). Full spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.8514,
+   "cadri": 0.4606,
+   "eil": 0.1225,
+   "decision": "full_spray",
+   "reasoning": "Leaf Mold detected with 30% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Passalora fulva. CADRI (46.1%) exceeds EIL (12.3%). Full spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.8514,
+   "cadri": 0.3441,
+   "eil": 0.1225,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Leaf Mold' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.8514,
+   "cadri": 0.3155,
+   "eil": 0.1225,
+   "decision": "full_spray",
+   "reasoning": "Leaf Mold detected with 5% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Passalora fulva. CADRI (31.6%) exceeds EIL (12.3%). Full spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.0488,
+   "cadri": 0.3147,
+   "eil": 0.1225,
+   "decision": "full_spray",
+   "reasoning": "Leaf Mold detected with 60% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Passalora fulva. CADRI (31.5%) exceeds EIL (12.3%). Full spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.0488,
+   "cadri": 0.1395,
+   "eil": 0.1225,
+   "decision": "light_spray",
+   "reasoning": "Leaf Mold detected with 30% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Passalora fulva. CADRI (14.0%) exceeds EIL (12.3%). Light spray recommended. Increase ventilation, keep humidity below 85%, and apply a preventive fungicide.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.0488,
+   "cadri": 0.1234,
+   "eil": 0.1225,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Leaf Mold' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.0488,
+   "cadri": 0.0346,
+   "eil": 0.1225,
+   "decision": "no_spray",
+   "reasoning": "Leaf Mold detected with 5% leaf area affected, but CADRI (3.5%) does not exceed EIL (12.3%) -- treatment cost would exceed the prevented yield loss. Continue monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Leaf Mold detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Leaf Mold detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Leaf Mold detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Leaf_Mold",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Leaf Mold",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Leaf Mold detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.7497,
+   "cadri": 0.6546,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 60% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Septoria lycopersici. CADRI (65.5%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.7497,
+   "cadri": 0.4199,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 30% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Septoria lycopersici. CADRI (42.0%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.7497,
+   "cadri": 0.3162,
+   "eil": 0.0871,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Septoria Leaf Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.7497,
+   "cadri": 0.2799,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 5% leaf area affected. Temperature 18°C and humidity 92% closely match optimal conditions for Septoria lycopersici. CADRI (28.0%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.8562,
+   "cadri": 0.7063,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 60% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Septoria lycopersici. CADRI (70.6%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.8562,
+   "cadri": 0.4625,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 30% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Septoria lycopersici. CADRI (46.2%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.8562,
+   "cadri": 0.3455,
+   "eil": 0.0871,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Septoria Leaf Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.8562,
+   "cadri": 0.3172,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 5% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Septoria lycopersici. CADRI (31.7%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.0448,
+   "cadri": 0.3127,
+   "eil": 0.0871,
+   "decision": "full_spray",
+   "reasoning": "Septoria Leaf Spot detected with 60% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Septoria lycopersici. CADRI (31.3%) exceeds EIL (8.7%). Full spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.0448,
+   "cadri": 0.1379,
+   "eil": 0.0871,
+   "decision": "moderate_spray",
+   "reasoning": "Septoria Leaf Spot detected with 30% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Septoria lycopersici. CADRI (13.8%) exceeds EIL (8.7%). Moderate spray recommended. Prune lower foliage, apply a chlorothalonil or copper fungicide, and switch to drip irrigation.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.0448,
+   "cadri": 0.1223,
+   "eil": 0.0871,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Septoria Leaf Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.0448,
+   "cadri": 0.0332,
+   "eil": 0.0871,
+   "decision": "no_spray",
+   "reasoning": "Septoria Leaf Spot detected with 5% leaf area affected, but CADRI (3.3%) does not exceed EIL (8.7%) -- treatment cost would exceed the prevented yield loss. Continue monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Septoria Leaf Spot detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Septoria Leaf Spot detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Septoria Leaf Spot detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_Septoria_leaf_spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Septoria Leaf Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Septoria Leaf Spot detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.5828,
+   "cadri": 0.5737,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 60% leaf area affected. Temperature 18°C and humidity 92% partially match optimal conditions for Corynespora cassiicola. CADRI (57.4%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.5828,
+   "cadri": 0.3531,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 30% leaf area affected. Temperature 18°C and humidity 92% partially match optimal conditions for Corynespora cassiicola. CADRI (35.3%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.5828,
+   "cadri": 0.2703,
+   "eil": 0.084,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Target Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.5828,
+   "cadri": 0.2215,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 5% leaf area affected. Temperature 18°C and humidity 92% partially match optimal conditions for Corynespora cassiicola. CADRI (22.1%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.924,
+   "cadri": 0.7392,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 60% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Corynespora cassiicola. CADRI (73.9%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.924,
+   "cadri": 0.4896,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 30% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Corynespora cassiicola. CADRI (49.0%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.924,
+   "cadri": 0.3641,
+   "eil": 0.084,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Target Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.924,
+   "cadri": 0.3409,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 5% leaf area affected. Temperature 26°C and humidity 85% closely match optimal conditions for Corynespora cassiicola. CADRI (34.1%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.1742,
+   "cadri": 0.3755,
+   "eil": 0.084,
+   "decision": "full_spray",
+   "reasoning": "Target Spot detected with 60% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Corynespora cassiicola. CADRI (37.5%) exceeds EIL (8.4%). Full spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.1742,
+   "cadri": 0.1897,
+   "eil": 0.084,
+   "decision": "moderate_spray",
+   "reasoning": "Target Spot detected with 30% leaf area affected. Temperature 34°C and humidity 30% partially match optimal conditions for Corynespora cassiicola. CADRI (19.0%) exceeds EIL (8.4%). Moderate spray recommended. Apply a strobilurin or chlorothalonil fungicide and improve canopy airflow.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.1742,
+   "cadri": 0.1579,
+   "eil": 0.084,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Target Spot' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.1742,
+   "cadri": 0.0785,
+   "eil": 0.084,
+   "decision": "no_spray",
+   "reasoning": "Target Spot detected with 5% leaf area affected, but CADRI (7.8%) does not exceed EIL (8.4%) -- treatment cost would exceed the prevented yield loss. Continue monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Target Spot detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Target Spot detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Target Spot detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato__Target_Spot",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Target Spot",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Target Spot detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.5445,
+   "cadri": 0.5551,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.5445,
+   "cadri": 0.3378,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.5445,
+   "cadri": 0.2597,
+   "eil": null,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Healthy' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 18,
+   "humidity": 92,
+   "soil_moisture": 70,
+   "air_quality": 580
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.5445,
+   "cadri": 0.2081,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.7926,
+   "cadri": 0.6754,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.7926,
+   "cadri": 0.437,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.7926,
+   "cadri": 0.328,
+   "eil": null,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Healthy' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 26,
+   "humidity": 85,
+   "soil_moisture": 55,
+   "air_quality": 520
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.7926,
+   "cadri": 0.2949,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": 0.2571,
+   "cadri": 0.4157,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": 0.2571,
+   "cadri": 0.2229,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": 0.2571,
+   "cadri": 0.1807,
+   "eil": null,
+   "decision": "manual_inspection",
+   "reasoning": "Prediction ambiguous: top class 'Healthy' at 55% confidence is only 15% ahead of the second-most-likely class (40%). Flagging for manual inspection instead of an automated spray decision.",
+   "sensors_available": true,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": 34,
+   "humidity": 30,
+   "soil_moisture": 20,
+   "air_quality": 400
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": 0.2571,
+   "cadri": 0.1075,
+   "eil": null,
+   "decision": "no_spray",
+   "reasoning": "Healthy: no yield-damaging pathogen detected, so no treatment threshold applies. Continue routine monitoring.",
+   "sensors_available": true,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.97,
+   "top2_confidence": 0.02,
+   "Sv": 0.6,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.97,
+   "severity_score": 0.6,
+   "environmental_risk": null,
+   "cadri": 0.582,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Healthy detected with 60% leaf area affected (97% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.8,
+   "top2_confidence": 0.1,
+   "Sv": 0.3,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.8,
+   "severity_score": 0.3,
+   "environmental_risk": null,
+   "cadri": 0.24,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Healthy detected with 30% leaf area affected (80% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.55,
+   "top2_confidence": 0.4,
+   "Sv": 0.4,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.55,
+   "severity_score": 0.4,
+   "environmental_risk": null,
+   "cadri": 0.22,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Healthy detected with 40% leaf area affected (55% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": true
+  }
+ },
+ {
+  "kwargs": {
+   "disease_class": "Tomato_healthy",
+   "confidence": 0.7,
+   "top2_confidence": 0.2,
+   "Sv": 0.05,
+   "temperature": null,
+   "humidity": null,
+   "soil_moisture": null,
+   "air_quality": null
+  },
+  "expected": {
+   "disease": "Healthy",
+   "confidence": 0.7,
+   "severity_score": 0.05,
+   "environmental_risk": null,
+   "cadri": 0.035,
+   "eil": null,
+   "decision": "sensors_unavailable",
+   "reasoning": "Healthy detected with 5% leaf area affected (70% confidence). Sensor data unavailable — connect Arduino for environmental risk assessment and spray decision.",
+   "sensors_available": false,
+   "flagged_for_inspection": false
+  }
+ }
+]

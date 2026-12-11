@@ -29,7 +29,7 @@ Arduino bridge  (api/arduino_bridge.py)  →  car_4wd_serial.ino on the rover
 
 A parallel, independent flat-threshold engine (`pipeline/warehouse_engine.py`) watches stored-produce warehouse sensors and drives ventilation — separate from the field spray decision above.
 
-- **Detection → classification**: YOLOv8n locates leaves in a full-plant photo; each crop is classified into one of 10 tomato disease classes by a fine-tuned EfficientNetV2-S (98% test accuracy, see [Model performance](#model-performance)).
+- **Detection → classification**: YOLOv8n locates leaves in a full-plant photo; each crop is classified into one of 15 classes (14 conditions + healthy) by a fine-tuned EfficientNetV2-S (98% on lab photos, lower in the field; see [Model performance](#model-performance)).
 - **Explainability & severity**: Grad-CAM produces a heatmap per leaf, reduced to a severity score `Sv`.
 - **Decision engine**: `pipeline/cadri_engine.py` computes an environmental-risk-aware CADRI score and compares it against an Economic Injury Level (EIL) derived from treatment cost vs. prevented yield loss, per disease. Ambiguous predictions (low confidence, narrow top-2 gap) are flagged for manual inspection instead of an automated spray decision.
 - **Actuation**: decisions are translated into spray/fan commands and sent to the rover's microcontroller over a serial bridge, with per-tier cooldowns to avoid re-triggering a spray on every sensor report.
@@ -56,11 +56,17 @@ A parallel, independent flat-threshold engine (`pipeline/warehouse_engine.py`) w
 
 ## Model performance
 
-EfficientNetV2-S, frozen ImageNet backbone, 384×384 input, trained on an 80/10/10 train/val/test split of the PlantVillage tomato subset (10 classes):
+The deployed classifier is **v3_ext**: EfficientNetV2-S, 384×384 input, 15 classes (14 conditions + healthy), trained on PlantVillage (lab), Tomato-Village (India, photographed leaves) and Bangladesh tomato-leaf photos. Measured through the app's own path (YOLO crop, then classifier):
 
-- **Test accuracy: 98%** · **macro F1: 0.98** · **weighted F1: 0.98** (1,610 test images)
-- Per-class F1 ranges from 0.95 (Early Blight) to 1.00 (Mosaic Virus, Yellow Leaf Curl Virus)
-- Full report: `artifacts/cropguardian_v2s_classification_report.txt`; confusion matrix: `artifacts/confusion_matrix.png`
+| Test photos | Accuracy | Previous 10-class model |
+|---|---|---|
+| PlantVillage, lab (sample of 300) | 98.0% | 96.0% |
+| Tomato-Village, all 461 | 78.1% | 19.5% |
+| Tomato-Village, the 65 taken more than 15 s from any same-class training photo | 72.3% | not measured |
+
+**Read the field numbers as optimistic.** The splits were made per photo, not per leaf. In Tomato-Village, 282 of 461 test photos share a capture second with a same-class training photo, and the 65 cleaner ones contain no Early or Late Blight at all, so blight accuracy on unseen field leaves is unmeasured. In the Bangladesh set, nearly every test photo has a near-identical training photo, so its 100% score says nothing about new leaves. Healthy field leaves are recognised only about half the time.
+
+The old model's files (`artifacts/cropguardian_v2s_*`) are kept, but they have 10 classes and won't load with the current `CLASS_NAMES`.
 
 Leaf detection uses a YOLOv8n model fine-tuned on a tomato leaf detection dataset (`artifacts/yolo_leaf_detector/`).
 
@@ -106,7 +112,22 @@ Additional stages can be added under `stages` in `configs/training.yaml` and `da
 python3 train.py
 ```
 
-The current production model (EfficientNetV2-S, see [Model performance](#model-performance)) was trained standalone via `training/train_efficientnetv2s.py` rather than through this config-driven pipeline — see that script's docstring for details.
+The deployed model was trained by the standalone scripts in `training/v3/` rather than this config-driven pipeline, on `datasets/cropguardian_v3/`, which was split per photo.
+
+The next model trains on `datasets/cropguardian_v3_leaf/`, where no field leaf appears in two splits (`configs/leaf_split.csv`). It starts again from the 10-class model, which never saw a field photo. One command runs everything and can be stopped and restarted:
+
+```bash
+.venv/bin/python tools/build_cropguardian_v3.py --leaf-split   # only if the dataset folder is missing
+caffeinate -i bash training/v3/train_leaf_split.sh
+```
+
+Grouping by leaf showed how few leaves the Bangladesh set holds: about 30, photographed roughly 85 times each. Cercospora Leaf Mold (2 leaves) and Insect Damage (3) have no other source, so their scores say little about new leaves until more photos are collected. The PlantVillage split is unchanged and isn't checked by leaf.
+
+The deployed v3_ext is never overwritten by that run, which writes to `models/efficientnetv2_classifier/leaf_split/`. A read-only copy of v3_ext is in `model_backups/v3_ext_2026-12-11/`. To try an exported model, start the API with `CROPGUARDIAN_MODEL=<export name>`; without it the app runs v3_ext.
+
+To deploy a trained checkpoint, export it with `tools/export_tflite.py`, which checks the TFLite output against Keras. Model files in `artifacts/` are gitignored, so copy `cropguardian_v3_ext_backbone.tflite` and `cropguardian_v3_ext_head.npz` to the board by hand.
+
+To check the severity score against real lesion areas, outline leaves by hand with `training/v3/validate_severity.py` (`prepare`, `annotate`, `score`).
 
 ## Hardware integration
 
@@ -123,6 +144,29 @@ The rover runs a combined car/sensor/actuator sketch (`car_4wd_serial/car_4wd_se
 | `POST /camera/analyze` | Run `/analyze`'s pipeline on the latest camera frame |
 | `POST /car/move` | Manual rover movement (F/B/L/R/S/+/-) |
 | `GET /warehouse/status` | Storage ventilation decision from the latest sensor reading |
+| `GET /stress/current` | Abiotic Stress Index (ASI, capped at 0.6) from the last 5 days of field sensor history |
+| `GET /stress/history?days=N` | Daily sensor records with inferred rain (default 7 days, max 60) |
+| `GET /stress/mode`, `POST /stress/mode` | Read or set `field` / `warehouse` logging; only field readings count toward ASI |
+
+## Running the demo
+
+```bash
+bash scripts/start_demo.sh dry     # hot, dry: the sample photos give full, moderate and no spray, plus advisories
+bash scripts/start_demo.sh         # cool, humid: the same diseases get a full spray
+```
+
+Open `http://localhost:8000` and upload the photos in `demo_photos/`. Without a connected board the sensor readings are simulated (`scripts/simulate_sensors.py`). After a spray, wait 15 seconds before the next photo.
+
+## Demoing the Abiotic Stress Index
+
+Sensor history is stored in `data/sensor_history.db`. To show ASI without days of real logging, seed a separate demo database (`normal`, `heatwave`, `drought`, `rain` or `waterlogged`) and start the backend on it:
+
+```bash
+.venv/bin/python scripts/seed_sensor_history.py --scenario heatwave
+CROPGUARDIAN_SENSOR_DEMO=1 .venv/bin/uvicorn api.main:app --port 8000
+```
+
+Rain is inferred from soil, humidity and temperature readings; no weather API is used. All ASI thresholds and weights are engineering estimates, and the soil thresholds are not calibrated.
 
 ## Notes
 

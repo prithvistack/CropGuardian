@@ -3,7 +3,7 @@ TFLite-backboned EfficientNetV2 classifier.
 
 TFLite inference is forward-only -- there's no autodiff to backprop through
 the way the original tf.GradientTape() implementation did. Instead, since the
-classifier head (GAP -> BatchNorm -> Dense(256, relu) -> Dense(10, softmax))
+classifier head (GAP -> BatchNorm -> Dense(256, relu) -> Dense(15, softmax))
 is small and shallow, the gradient of the class score w.r.t. the backbone's
 last conv layer is hand-derived via the chain rule (through the BatchNorm's
 affine transform, the ReLU, both Dense layers, and softmax) instead -- no

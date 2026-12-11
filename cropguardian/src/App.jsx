@@ -29,6 +29,11 @@ import diseaseYellowLeafCurlVirus from "./assets/diseases/yellow-leaf-curl-virus
 import diseaseSpiderMites from "./assets/diseases/spider-mites.jpg";
 import diseaseTargetSpot from "./assets/diseases/target-spot.jpg";
 import diseaseMosaicVirus from "./assets/diseases/mosaic-virus.jpg";
+import diseaseLeafMiner from "./assets/diseases/leaf-miner.jpg";
+import diseaseNutrientDeficiency from "./assets/diseases/nutrient-deficiency.jpg";
+import diseaseSpottedWiltVirus from "./assets/diseases/spotted-wilt-virus.jpg";
+import diseaseInsectDamage from "./assets/diseases/insect-damage.jpg";
+import diseaseCercosporaLeafMold from "./assets/diseases/cercospora-leaf-mold.jpg";
 import diseaseHealthy from "./assets/diseases/healthy.jpg";
 
 /* ---------------------------------------------------------------------- */
@@ -221,6 +226,91 @@ const DISEASES = [
       { title: "Early Manifestation", days: "Days 6–10", desc: "Faint mosaic mottling appears on young leaves." },
       { title: "Active Outbreak", days: "Days 11–18", desc: "Pronounced mosaic pattern, leaf distortion, and stunting; fruit may show internal browning." },
       { title: "Severe Defoliation", days: "Days 19+", desc: "Plant growth halts; yield severely reduced or lost entirely." },
+    ],
+  },
+  {
+    name: "Leaf Miner",
+    sci: "Liriomyza spp. / Tuta absoluta",
+    image: diseaseLeafMiner,
+    severity: "Moderate",
+    symptoms: "Winding pale or white trails, or blotches, inside the leaf where larvae feed between the upper and lower surfaces.",
+    conditions: "Warm weather, nearby infested crops or weeds, and loss of natural enemies after broad-spectrum insecticide use.",
+    treatment: "No fungicide spray: this is an insect, not a disease. Remove and destroy mined leaves, hang traps, and ask a local expert about a suitable insecticide if damage keeps spreading.",
+    precautions: ["Inspect seedlings before planting", "Hang yellow sticky traps", "Remove crop debris and weeds"],
+    recoveryDays: "Mined leaves don't heal; watch new growth",
+    stages: [
+      { title: "Egg Laying", days: "Stage 1", desc: "Adults lay eggs in or on leaves; tiny pale feeding dots may be visible." },
+      { title: "First Mines", days: "Stage 2", desc: "Larvae hatch and leave short, thin trails inside the leaf." },
+      { title: "Active Mining", days: "Stage 3", desc: "Trails widen and join into blotches, reducing the green leaf area." },
+      { title: "Heavy Damage", days: "Stage 4", desc: "Badly mined leaves dry out and drop, exposing fruit to the sun." },
+    ],
+  },
+  {
+    name: "Nutrient Deficiency",
+    sci: "Abiotic: nitrogen, potassium or magnesium shortage",
+    image: diseaseNutrientDeficiency,
+    severity: "Moderate",
+    symptoms: "Nitrogen: even yellowing of older leaves. Magnesium: yellowing between green veins. Potassium: yellow then brown, scorched leaf edges.",
+    conditions: "Low soil nutrients, unsuitable soil pH, or dry, waterlogged or cold roots that can't take nutrients up.",
+    treatment: "No spray: there is no pathogen. Check the fertiliser schedule and soil moisture, and test the soil before correcting a specific nutrient.",
+    precautions: ["Test the soil before the season", "Feed in small, regular doses", "Keep soil moisture even"],
+    recoveryDays: "Old leaves may stay yellow; watch new growth",
+    stages: [
+      { title: "Hidden Shortage", days: "Stage 1", desc: "Growth slows slightly before any colour change is visible." },
+      { title: "Older Leaves Change", days: "Stage 2", desc: "The lowest leaves turn pale or yellow first, because the plant moves nutrients to new growth." },
+      { title: "Spreading", days: "Stage 3", desc: "Yellowing moves up the plant and leaf edges may turn brown." },
+      { title: "Severe Shortage", days: "Stage 4", desc: "Older leaves die, and fruit size and number fall." },
+    ],
+  },
+  {
+    name: "Spotted Wilt Virus",
+    sci: "TSWV (Orthotospovirus)",
+    image: diseaseSpottedWiltVirus,
+    severity: "Critical",
+    symptoms: "Bronze or dark spots on young leaves, wilting or one-sided growth, and pale rings on fruit. Easily confused with Late Blight.",
+    conditions: "Spread by thrips, often from weeds and ornamental plants; worst when thrips numbers are high.",
+    treatment: "No cure and no fungicide spray. Remove and destroy infected plants and control thrips. Inspect closely to rule out Late Blight.",
+    precautions: ["Plant resistant varieties", "Control weeds that host thrips", "Monitor thrips with sticky traps"],
+    recoveryDays: "No cure — remove plant",
+    stages: [
+      { title: "Infection", days: "Stage 1", desc: "Infected thrips pass on the virus while feeding; nothing is visible yet." },
+      { title: "Bronzing", days: "Stage 2", desc: "Young leaves turn bronze and develop small dark spots." },
+      { title: "Wilting", days: "Stage 3", desc: "Shoot tips die back and the plant wilts or grows on one side only." },
+      { title: "Crop Loss", days: "Stage 4", desc: "Plants are stunted or die; fruit has rings and blotches and can't be sold." },
+    ],
+  },
+  {
+    name: "Insect Damage",
+    sci: "Chewing insects (various)",
+    image: diseaseInsectDamage,
+    severity: "Moderate",
+    symptoms: "Irregular holes, ragged leaf edges or missing leaf tissue, sometimes with droppings or the insects themselves.",
+    conditions: "Caterpillars, beetles and other chewing insects, often coming from weeds or neighbouring crops.",
+    treatment: "No fungicide spray. Find the insect first, hand-pick it where practical, and choose a control that targets that pest.",
+    precautions: ["Check leaf undersides weekly", "Keep field edges free of weeds", "Protect natural enemies"],
+    recoveryDays: "Holes don't heal; watch new growth",
+    stages: [
+      { title: "Arrival", days: "Stage 1", desc: "Eggs or small insects are present, usually on leaf undersides." },
+      { title: "First Holes", days: "Stage 2", desc: "Small holes or scraped patches appear on a few leaves." },
+      { title: "Active Feeding", days: "Stage 3", desc: "Holes grow and merge, and leaf edges become ragged." },
+      { title: "Heavy Damage", days: "Stage 4", desc: "Large parts of leaves are gone and fruit may be attacked." },
+    ],
+  },
+  {
+    name: "Cercospora Leaf Mold",
+    sci: "Pseudocercospora fuligena",
+    image: diseaseCercosporaLeafMold,
+    severity: "Moderate",
+    symptoms: "Pale yellow patches with unclear edges that turn brown, with dark grey to black sooty mold, mostly on leaf undersides.",
+    conditions: "Warm weather (about 26-28°C) with humidity above 85% and wet leaves.",
+    treatment: "Remove affected lower leaves, improve airflow, and apply a protectant fungicide such as mancozeb as the label directs.",
+    precautions: ["Space and prune plants for airflow", "Keep leaves dry when watering", "Remove crop debris after harvest"],
+    recoveryDays: "Spotted leaves don't heal; watch new growth",
+    stages: [
+      { title: "Infection", days: "Stage 1", desc: "Spores germinate on leaves in very humid air; nothing is visible yet." },
+      { title: "Yellow Patches", days: "Stage 2", desc: "Pale patches with unclear edges appear, usually on lower leaves." },
+      { title: "Sooty Mold", days: "Stage 3", desc: "Dark grey to black mold develops on the patches, mainly underneath." },
+      { title: "Leaf Loss", days: "Stage 4", desc: "Leaves curl, dry and die, which lowers yield." },
     ],
   },
   {
@@ -515,6 +605,7 @@ const NOTIF_STYLE = {
   lock: { icon: Lock, dot: "bg-lime-500", chip: "bg-lime-50 text-lime-700" },
   detect: { icon: Bug, dot: "bg-leaf-500", chip: "bg-leaf-50 text-leaf-600" },
   spray: { icon: Droplet, dot: "bg-aqua-500", chip: "bg-aqua-50 text-aqua-600" },
+  advisory: { icon: Info, dot: "bg-sky-500", chip: "bg-sky-50 text-sky-700" },
   water: { icon: Droplets, dot: "bg-aqua-600", chip: "bg-aqua-100 text-aqua-700" },
   info: { icon: Info, dot: "bg-forest-400", chip: "bg-forest-50 text-forest-600" },
   system: { icon: Radio, dot: "bg-gray-400", chip: "bg-gray-100 text-gray-500" },
@@ -688,7 +779,7 @@ function AnimatedGrassField({ opacity = 0.5, height = 140 }) {
 const LANDING_STATS = [
   { value: "10000", display: "10,000+", label: "Leaves Analyzed", icon: ScanLine },
   { value: "10", display: "10+", label: "Tomato Diseases Detected", icon: Bug },
-  { value: "98", display: "98%+", label: "Model Classification Accuracy", icon: Target },
+  { value: "98", display: "98%+", label: "Accuracy on Lab Photos", icon: Target },
 ];
 
 // value is the clean animatable number ("10000"); display is how it should
@@ -1107,7 +1198,7 @@ function QuickScanWidget({ onScanComplete }) {
     if (!res.data.leaves || res.data.leaves.length === 0) { setResult({ detected: false }); return; }
     const leaf = res.data.leaves[0];
     setResult({
-      detected: leaf.decision !== "no_spray" && leaf.decision !== "manual_inspection",
+      detected: isSprayPathDecision(leaf.decision),
       disease: leaf.disease,
       confidence: Math.round(leaf.confidence * 100),
       decision: leaf.decision,
@@ -1162,11 +1253,15 @@ function QuickScanWidget({ onScanComplete }) {
                 <p className="font-medium text-amber-800">{result.disease} detected — {result.confidence}% confidence</p>
                 <p className="text-amber-700 mt-0.5">Connect Arduino for spray decision.</p>
               </div>
+            ) : result && result.decision === "advisory" ? (
+              <div className="rounded-xl px-4 py-3 text-sm font-medium bg-sky-50 text-sky-900 border border-sky-100">
+                Advisory — {result.disease} ({result.confidence}% confidence). No spray; see Disease Detection for what to do.
+              </div>
             ) : result && (
-              <div className={`rounded-xl px-4 py-3 text-sm font-medium ${result.detected ? "bg-rose-50 text-rose-800 border border-rose-100" : "bg-forest-50 text-forest-800 border border-forest-100"}`}>
+              <div className={`rounded-xl px-4 py-3 text-sm font-medium ${result.detected ? "bg-rose-50 text-rose-800 border border-rose-100" : noSprayMessage(result).clear ? "bg-forest-50 text-forest-800 border border-forest-100" : "bg-amber-50 text-amber-800 border border-amber-100"}`}>
                 {result.detected
                   ? `${result.disease} detected — ${result.confidence}% confidence. Decision: ${result.decision?.replace("_", " ")}.`
-                  : "No disease detected — leaf appears healthy."}
+                  : `${noSprayMessage(result).title}.`}
               </div>
             )}
           </div>
@@ -1181,6 +1276,7 @@ const LOG_ACCENT = {
   info: "border-aqua-400",
   detect: "border-rose-400",
   spray: "border-forest-400",
+  advisory: "border-sky-400",
   lock: "border-rose-500",
   alert: "border-red-500",
   system: "border-gray-300",
@@ -1191,6 +1287,7 @@ function LogIcon({ type }) {
     info: <Info size={14} className="text-aqua-500 mt-0.5 shrink-0" />,
     detect: <Bug size={14} className="text-rose-500 mt-0.5 shrink-0" />,
     spray: <Droplet size={14} className="text-forest-500 mt-0.5 shrink-0" />,
+    advisory: <Info size={14} className="text-sky-500 mt-0.5 shrink-0" />,
     lock: <Lock size={14} className="text-rose-500 mt-0.5 shrink-0" />,
     alert: <AlertTriangle size={14} className="text-red-500 mt-0.5 shrink-0" />,
     system: <Cpu size={14} className="text-gray-400 mt-0.5 shrink-0" />,
@@ -1209,10 +1306,184 @@ function LogIcon({ type }) {
 function matchDiseaseRecord(name) {
   if (!name) return null;
   const norm = name.toLowerCase();
-  return DISEASES.find((d) => {
+  // Exact match first: "Cercospora Leaf Mold" also contains "Leaf Mold".
+  return DISEASES.find((d) => d.name.toLowerCase() === norm) || DISEASES.find((d) => {
     const dn = d.name.toLowerCase();
     return dn.includes(norm) || norm.includes(dn);
   }) || null;
+}
+
+// "advisory" (pest / virus / nutrient deficiency) is a detection but never a
+// spray, so it's kept out of the spray path everywhere a result is shown or logged.
+function isSprayPathDecision(decision) {
+  return decision !== "no_spray" && decision !== "manual_inspection" && decision !== "advisory";
+}
+
+function advisoryFields(leaf) {
+  return {
+    category: leaf.category ?? null,
+    action: leaf.action ?? null,
+    advisory: leaf.advisory ?? null,
+    precautionary: !!leaf.precautionary,
+    manualInspectionRecommended: !!leaf.manual_inspection_recommended,
+    top2Class: leaf.top2_class ?? null,
+    top2Confidence: leaf.top2_confidence != null ? Math.round(leaf.top2_confidence * 100) : null,
+  };
+}
+
+// Leaf severity from /analyze (null for advisory / healthy classes). severity_score is the
+// value the spray decision used.
+function severityFields(leaf) {
+  return {
+    affectedArea: leaf.leaf_mask_source ? leaf.severity_score ?? null : null,
+    leafMaskSource: leaf.leaf_mask_source ?? null,
+    lowAgreement: !!leaf.low_agreement,
+  };
+}
+
+// Abiotic Stress Index fields from /analyze.
+function stressFields(leaf) {
+  return {
+    asi: leaf.asi ?? null,
+    asiStatus: leaf.asi_status ?? null,
+    asiRelevance: leaf.asi_relevance ?? null,
+    stressExplanation: leaf.stress_explanation ?? null,
+  };
+}
+
+function FieldConditionsNote({ result }) {
+  // sensors_unavailable / not_computed: the stress index played no part in this result.
+  if (!["ok", "insufficient_history", "error"].includes(result.asiStatus)) return null;
+  const loweredBy = Math.round((result.asi ?? 0) * (result.asiRelevance ?? 0) * 100);
+  return (
+    <div className="bg-amber-50 rounded-lg p-3 mt-4">
+      <p className="text-sm font-semibold text-gray-800">
+        Field conditions{result.asiStatus === "ok" && result.asi != null ? ` — stress index ${result.asi.toFixed(2)}` : ""}
+      </p>
+      <p className="text-xs text-gray-600 mt-1">
+        {result.asiStatus === "insufficient_history"
+          ? "Not enough sensor history yet."
+          : result.asiStatus === "error"
+            ? "Sensor history is unavailable, so field stress was not considered."
+            : result.stressExplanation}
+      </p>
+      {loweredBy > 0 && <p className="text-xs text-amber-700 mt-1">Lowered risk score by {loweredBy}%.</p>}
+    </div>
+  );
+}
+
+// Text for results that are neither a spray nor an advisory. Only a healthy
+// prediction may be called healthy: "no_spray" also covers a disease below its
+// treatment threshold, and "manual_inspection" an uncertain prediction.
+function noSprayMessage(result) {
+  if (!result.decision) {
+    return { clear: false, title: "No leaf detected", body: "Try a closer, well-lit photo of a single leaf." };
+  }
+  if (result.decision === "manual_inspection") {
+    return { clear: false, title: `Manual inspection needed — possibly ${result.disease}`, body: result.reasoning };
+  }
+  if (result.disease === "Healthy") {
+    return {
+      clear: true, title: "No disease detected",
+      body: `This leaf appears healthy — ${result.confidence}% confidence. No action needed.`,
+    };
+  }
+  return { clear: false, title: `${result.disease} detected (${result.confidence}%) — no spray`, body: result.reasoning };
+}
+
+function NoSprayCard({ result }) {
+  const { clear, title, body } = noSprayMessage(result);
+  const Icon = clear ? CheckCircle2 : Info;
+  return (
+    <div className={`flex items-start gap-3 ring-1 rounded-lg p-4 ${clear ? "bg-forest-50 ring-forest-100" : "bg-amber-50 ring-amber-100"}`}>
+      <Icon size={20} className={`shrink-0 mt-0.5 ${clear ? "text-forest-600" : "text-amber-600"}`} />
+      <div>
+        <p className={`text-sm font-semibold ${clear ? "text-forest-800" : "text-amber-800"}`}>{title}</p>
+        {body && <p className={`text-sm mt-0.5 ${clear ? "text-forest-700" : "text-amber-700"}`}>{body}</p>}
+      </div>
+    </div>
+  );
+}
+
+// Grad-CAM heatmap and measured affected area, drawn by the backend (pipeline/explain.py).
+function ExplanationImages({ images }) {
+  if (!images?.gradcam) return null;
+  const panels = [
+    { src: images.gradcam, title: "Grad-CAM: where the model looked", note: "Red = strongest influence on the result" },
+    images.affected_area && {
+      src: images.affected_area, title: "Affected area", note: "Red = discoloured tissue, blue line = leaf outline",
+    },
+  ].filter(Boolean);
+  return (
+    <div className="grid grid-cols-2 gap-4 mt-4">
+      {panels.map((panel) => (
+        <figure key={panel.title} className="bg-gray-50 ring-1 ring-gray-100 rounded-lg p-3">
+          <img src={panel.src} alt={panel.title} className="w-full h-56 object-contain rounded" />
+          <figcaption className="mt-2">
+            <p className="text-xs font-semibold text-gray-800">{panel.title}</p>
+            <p className="text-xs text-gray-500">{panel.note}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function AffectedAreaNote({ result }) {
+  if (result.affectedArea == null) return null;
+  return (
+    <div className="bg-rose-50 rounded-lg p-3">
+      <p className="text-sm font-semibold text-gray-800">Affected leaf area: {Math.round(result.affectedArea * 100)}%</p>
+      {result.leafMaskSource === "bbox_fallback" && (
+        <p className="text-xs text-amber-700 mt-1">Leaf outline not found; measured over the whole detected box.</p>
+      )}
+      {result.leafMaskSource === "error" && (
+        <p className="text-xs text-amber-700 mt-1">Leaf measurement failed; showing the Grad-CAM estimate instead.</p>
+      )}
+      {result.lowAgreement && (
+        <p className="text-xs text-amber-700 mt-1">Discoloured area and model attention disagree; treat this estimate with caution.</p>
+      )}
+    </div>
+  );
+}
+
+function AdvisoryCard({ result }) {
+  const advisory = result.advisory;
+  return (
+    <div className="space-y-4">
+      <div className="flex items-start gap-3 bg-sky-50 ring-1 ring-sky-100 rounded-lg p-4">
+        <Info size={20} className="text-sky-600 shrink-0 mt-0.5" />
+        <div>
+          <p className="text-sm font-semibold text-sky-900">Advisory — {result.disease}</p>
+          <p className="text-sm text-sky-800 mt-0.5">Confidence: {result.confidence}% · No spray</p>
+        </div>
+      </div>
+      {result.manualInspectionRecommended && (
+        <div className="flex items-start gap-2 bg-amber-50 rounded-lg px-3 py-2 text-xs text-amber-800">
+          <AlertTriangle size={13} className="shrink-0 mt-0.5" />
+          <span>Please inspect manually. {result.reasoning}</span>
+        </div>
+      )}
+      {advisory && (
+        <>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Finding</p>
+            <p className="text-sm text-gray-700 leading-relaxed">{advisory.finding}</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Why no spray</p>
+            <p className="text-sm text-gray-700 leading-relaxed">{advisory.why_no_spray}</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Recommended actions</p>
+            <ol className="text-sm text-gray-700 space-y-1 list-decimal list-inside">
+              {advisory.recommended_action.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemaining, sprayState }) {
@@ -1267,7 +1538,7 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
 
     const leaf = data.leaves[0];
     const outcome = {
-      detected: leaf.decision !== "no_spray" && leaf.decision !== "manual_inspection",
+      detected: isSprayPathDecision(leaf.decision),
       count: data.leaves.length,
       disease: leaf.disease,
       confidence: Math.round(leaf.confidence * 100),
@@ -1277,6 +1548,10 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
       reasoning: leaf.reasoning,
       sensors_available: leaf.sensors_available,
       record: matchDiseaseRecord(leaf.disease),
+      ...advisoryFields(leaf),
+      ...severityFields(leaf),
+      ...stressFields(leaf),
+      images: data.explanations?.[0] ?? null,
     };
     setResult(outcome);
     onScanComplete(outcome);
@@ -1388,14 +1663,10 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
                   )}
                 </div>
               </div>
+            ) : result.decision === "advisory" ? (
+              <AdvisoryCard result={result} />
             ) : !result.detected ? (
-              <div className="flex items-start gap-3 bg-forest-50 ring-1 ring-forest-100 rounded-lg p-4">
-                <CheckCircle2 size={20} className="text-forest-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-semibold text-forest-800">No disease detected</p>
-                  <p className="text-sm text-forest-700 mt-0.5">This leaf appears healthy — {result.confidence}% confidence. No action needed.</p>
-                </div>
-              </div>
+              <NoSprayCard result={result} />
             ) : (
               <div className="space-y-4">
                 <div className="flex items-start gap-3 bg-rose-50 ring-1 ring-rose-100 rounded-lg p-4">
@@ -1407,6 +1678,16 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
                     <p className="text-sm text-rose-700 mt-0.5">Confidence: {result.confidence}%</p>
                   </div>
                 </div>
+
+                {result.precautionary && (
+                  <div className="flex items-start gap-2 bg-amber-50 ring-1 ring-amber-200 rounded-lg px-3 py-2 text-sm text-amber-900">
+                    <AlertTriangle size={16} className="shrink-0 mt-0.5 text-amber-600" />
+                    <span>
+                      <strong>Precautionary spray — please inspect manually.</strong>{" "}
+                      Runner-up {result.top2Class ? `(${result.top2Confidence}%)` : ""} is a high-harm disease and conditions favour it.
+                    </span>
+                  </div>
+                )}
 
                 {!result.sensors_available && (
                   <div className="flex items-center gap-2 bg-amber-50 rounded-lg px-3 py-2 text-xs text-amber-700">
@@ -1421,6 +1702,7 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
                     <p className="text-sm text-gray-700 leading-relaxed">{result.reasoning}</p>
                   </div>
                 )}
+                <AffectedAreaNote result={result} />
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-rose-50 rounded-lg p-3">
                     <p className="text-xs text-gray-400 mb-1">CADRI score</p>
@@ -1457,6 +1739,8 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
                 )}
               </div>
             )}
+            <ExplanationImages images={result.images} />
+            <FieldConditionsNote result={result} />
           </Card>
           </motion.div>
         )}
@@ -1468,8 +1752,8 @@ function DiseaseDetectionView({ onScanComplete, overdoseLocked, cooldownRemainin
           <SectionTitle icon={Camera} title="Inference Details" />
           <div className="space-y-3 text-sm">
             <div className="flex justify-between"><span className="text-gray-400">Model</span><span className="text-gray-700 font-mono">EfficientNetV2</span></div>
-            <div className="flex justify-between"><span className="text-gray-400">Classes</span><span className="text-gray-700 font-mono">10 diseases + healthy</span></div>
-            <div className="flex justify-between"><span className="text-gray-400">Confidence threshold</span><span className="text-gray-700 font-mono">90.0%</span></div>
+            <div className="flex justify-between"><span className="text-gray-400">Classes</span><span className="text-gray-700 font-mono">{DISEASES.length - 1} conditions + healthy</span></div>
+            <div className="flex justify-between"><span className="text-gray-400">Manual inspection</span><span className="text-gray-700 font-mono">below 60%, if close</span></div>
           </div>
         </Card>
         </motion.div>
@@ -1679,12 +1963,14 @@ function HistoryView({ sprayLog }) {
     { id: "all", label: "All Actions" },
     { id: "Executed", label: "Executed" },
     { id: "Suppressed", label: "Suppressed" },
+    { id: "Advisory", label: "Advisories" },
     { id: "Info", label: "Logged" },
   ];
 
   const statusStyle = {
     Executed: { badge: "emerald", icon: CheckCircle2, ring: "ring-forest-200", accent: "bg-forest-500" },
     Suppressed: { badge: "amber", icon: Lock, ring: "ring-amber-200", accent: "bg-amber-500" },
+    Advisory: { badge: "sky", icon: Info, ring: "ring-sky-200", accent: "bg-sky-500" },
     Info: { badge: "slate", icon: Info, ring: "ring-gray-200", accent: "bg-gray-400" },
   };
 
@@ -1779,18 +2065,12 @@ function HistoryView({ sprayLog }) {
 /*  Disease Library view                                                   */
 /* ---------------------------------------------------------------------- */
 
-const PLANT_LEAF_LAYOUT = [
-  { x: 150, y: 620, side: -1 },
-  { x: 450, y: 560, side: 1 },
-  { x: 130, y: 470, side: -1 },
-  { x: 470, y: 400, side: 1 },
-  { x: 160, y: 310, side: -1 },
-  { x: 440, y: 230, side: 1 },
-  { x: 155, y: 175, side: -1 },
-  { x: 445, y: 130, side: 1 },
-  { x: 180, y: 85, side: -1 },
-  { x: 420, y: 55, side: 1 },
-];
+// One leaf per DISEASES entry, alternating sides from the bottom up.
+const PLANT_LEAF_LAYOUT = DISEASES.map((_, i) => {
+  const side = i % 2 === 0 ? -1 : 1;
+  return { x: 300 + side * (i % 4 < 2 ? 150 : 170), y: 640 - i * 70, side };
+});
+const PLANT_TOP = 640 - (DISEASES.length - 1) * 70; // y of the highest leaf
 
 function PlantLeaf({ x, y, side, color, name, onClick, delay }) {
   const rot = side === -1 ? -18 : 18;
@@ -1956,15 +2236,15 @@ function DiseaseLibraryView() {
       <div className="fixed inset-0 -z-10 bg-gradient-to-b from-sky-50 via-white to-lime-50" />
       <div className="px-6 pt-6 pb-2 text-center">
         <h2 className="font-display text-xl font-bold text-forest-900">Tap a leaf to learn about that disease</h2>
-        <p className="text-sm text-gray-500">Ten tomato pathogens and conditions, mapped onto the plant</p>
+        <p className="text-sm text-gray-500">{DISEASES.length} tomato pathogens and conditions, mapped onto the plant</p>
       </div>
       <div className="w-full flex justify-center">
-        <svg viewBox="0 0 600 800" className="w-full max-w-2xl h-[calc(100vh-14rem)] min-h-[520px]">
+        <svg viewBox={`0 ${PLANT_TOP - 70} 600 ${870 - PLANT_TOP}`} className="w-full max-w-2xl">
           {/* pot */}
           <path d="M230,760 L370,760 L350,800 L250,800 Z" fill="#8f6339" />
           <rect x="220" y="745" width="160" height="20" rx="6" fill="#6f4e2e" />
           {/* stem */}
-          <path d="M300,745 C295,600 305,400 300,120" fill="none" stroke="#3f8a2f" strokeWidth="10" strokeLinecap="round" />
+          <path d={`M300,745 C295,500 305,${PLANT_TOP + 200} 300,${PLANT_TOP - 10}`} fill="none" stroke="#3f8a2f" strokeWidth="10" strokeLinecap="round" />
           {PLANT_LEAF_LAYOUT.map((pos, i) => (
             <PlantLeaf
               key={DISEASES[i].name}
@@ -1978,7 +2258,7 @@ function DiseaseLibraryView() {
             />
           ))}
           {/* top sprout */}
-          <circle cx="300" cy="115" r="10" fill="#6bd67e" />
+          <circle cx="300" cy={PLANT_TOP - 15} r="10" fill="#6bd67e" />
         </svg>
       </div>
 
@@ -2004,6 +2284,7 @@ function ReportsView({ sprayLog }) {
   const detections = sprayLog.filter((r) => r.confidence != null);
   const executed = sprayLog.filter((r) => r.status === "Executed");
   const suppressed = sprayLog.filter((r) => r.status === "Suppressed");
+  const advisories = sprayLog.filter((r) => r.status === "Advisory");
   const totalDetected = detections.reduce((sum, r) => sum + (r.count || 1), 0);
 
   // sprayLog is newest-first; walk it oldest-first so the chart reads
@@ -2042,6 +2323,7 @@ function ReportsView({ sprayLog }) {
       `Total disease indicators detected: ${totalDetected}`,
       `Fungicide sprays executed: ${executed.length}`,
       `Sprays suppressed by overdose lock: ${suppressed.length}`,
+      `Advisories issued (no spray): ${advisories.length}`,
       "",
       "Detection & Spraying Log",
       ...sprayLog.map((r) =>
@@ -2080,10 +2362,11 @@ function ReportsView({ sprayLog }) {
         </Card>
       ) : (
         <>
-          <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <motion.div variants={staggerItem}><KpiCard label="Diseases Detected" value={String(totalDetected)} icon={Bug} tone="amber" /></motion.div>
             <motion.div variants={staggerItem}><KpiCard label="Sprays Executed" value={String(executed.length)} icon={Droplet} tone="emerald" /></motion.div>
             <motion.div variants={staggerItem}><KpiCard label="Sprays Suppressed" value={String(suppressed.length)} icon={Lock} tone="sky" trend="By overdose lock" /></motion.div>
+            <motion.div variants={staggerItem}><KpiCard label="Advisories Issued" value={String(advisories.length)} icon={Info} tone="amber" trend="No spray" /></motion.div>
           </motion.div>
 
           <Card className="p-5">
@@ -2149,6 +2432,7 @@ function ReportsView({ sprayLog }) {
                       {r.status === "Executed" && <Badge tone="emerald" icon={CheckCircle2}>Executed</Badge>}
                       {r.status === "Suppressed" && <Badge tone="amber" icon={Lock}>Suppressed</Badge>}
                       {r.status === "Info" && <Badge tone="slate" icon={Info}>Clear</Badge>}
+                      {r.status === "Advisory" && <Badge tone="sky" icon={Info}>Advisory — no spray</Badge>}
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
                       <div>
@@ -2338,7 +2622,7 @@ function LiveCameraPanel() {
       return;
     }
     setResult({
-      detected: leaf.decision !== "no_spray" && leaf.decision !== "manual_inspection",
+      detected: isSprayPathDecision(leaf.decision),
       disease: leaf.disease,
       confidence: Math.round(leaf.confidence * 100),
       decision: leaf.decision,
@@ -2382,8 +2666,13 @@ function LiveCameraPanel() {
             <p className="text-sm text-amber-700 bg-amber-50 rounded-lg px-3 py-2">
               Spray skipped — {result.reason === "cooldown_active" ? "cooldown active" : "pump already running"}
             </p>
+          ) : result.decision === "advisory" ? (
+            <div className="text-sm text-sky-900 bg-sky-50 rounded-lg px-3 py-2 space-y-1">
+              <p className="font-medium">Advisory — {result.disease} ({result.confidence}% confidence), no spray</p>
+              {result.reasoning && <p className="text-xs text-sky-800">{result.reasoning}</p>}
+            </div>
           ) : !result.detected ? (
-            <p className="text-sm text-forest-700 bg-forest-50 rounded-lg px-3 py-2">No disease detected — leaf appears healthy.</p>
+            <NoSprayCard result={result} />
           ) : (
             <div className="text-sm text-rose-800 bg-rose-50 rounded-lg px-3 py-2 space-y-1">
               <p className="font-medium">{result.disease} — {result.confidence}% confidence</p>
@@ -2504,7 +2793,11 @@ function CameraFeedView() {
 function generateAssistantReply(text) {
   const q = text.toLowerCase();
 
-  const diseaseMatch = DISEASES.find((d) => q.includes(d.name.toLowerCase().split(" ")[0]));
+  // Longest full name first ("cercospora leaf mold" before "leaf mold"), then the first word.
+  const shortName = (d) => d.name.toLowerCase().replace(/^tomato /, "").replace(/ \(.*\)$/, "");
+  const diseaseMatch =
+    [...DISEASES].sort((a, b) => shortName(b).length - shortName(a).length).find((d) => q.includes(shortName(d))) ||
+    DISEASES.find((d) => q.includes(d.name.toLowerCase().split(" ")[0]));
   if (diseaseMatch) {
     return `${diseaseMatch.name} (${diseaseMatch.sci}) favors: ${diseaseMatch.conditions} Recommended response: ${diseaseMatch.treatment} Typical recovery: ${diseaseMatch.recoveryDays}.`;
   }
@@ -2985,6 +3278,21 @@ export default function CropGuardianAI() {
         setSprayState("idle");
         return;
       }
+      if (outcome.decision === "advisory") {
+        // Logged as its own event type/status -- never counted as a spray.
+        pushLog(
+          "advisory",
+          `Advisory: ${outcome.disease} (${outcome.confidence}% confidence) — no spray. ${outcome.advisory?.finding || ""}` +
+            (outcome.manualInspectionRecommended ? " Manual inspection recommended." : "")
+        );
+        pushSprayRow({
+          trigger: outcome.disease,
+          action: outcome.manualInspectionRecommended ? "Advisory issued — no spray, manual inspection recommended" : "Advisory issued — no spray",
+          count: outcome.count || 0, confidence: outcome.confidence, status: "Advisory",
+        });
+        setSprayState("idle");
+        return;
+      }
       if (!outcome.detected) {
         const isAmbiguous = outcome.decision === "manual_inspection";
         pushLog(
@@ -2994,7 +3302,11 @@ export default function CropGuardianAI() {
             : `Photo analysis complete — ${outcome.disease || "no pathogen"} detected (${outcome.confidence}% confidence), no action needed`
         );
         pushSprayRow({
-          trigger: outcome.disease, action: isAmbiguous ? "Flagged for manual inspection" : "Scan clear, no action taken",
+          trigger: outcome.disease, action: isAmbiguous
+            ? "Flagged for manual inspection"
+            : outcome.decision === "no_spray" && outcome.disease !== "Healthy"
+              ? "Below treatment threshold, no spray"
+              : "Scan clear, no action taken",
           count: outcome.count || 0, confidence: outcome.confidence, status: "Info",
         });
         setSprayState("idle");
@@ -3003,9 +3315,18 @@ export default function CropGuardianAI() {
       pushLog("detect", `AI classified ${outcome.disease} — ${outcome.confidence}% confidence (${outcome.count} indicator${outcome.count > 1 ? "s" : ""})`);
       setSprayState("fungicide");
       setTankLevel((lvl) => clamp(lvl - rand(4, 7), 0, 100));
-      pushLog("spray", `Auto-Response: CADRI triggered a ${outcome.decision.replace(/_/g, " ")} — ${outcome.reasoning || ""}`);
+      pushLog(
+        "spray",
+        outcome.precautionary
+          ? `Precautionary ${outcome.decision.replace(/_/g, " ")} — please inspect manually. ${outcome.reasoning || ""}`
+          : `Auto-Response: CADRI triggered a ${outcome.decision.replace(/_/g, " ")} — ${outcome.reasoning || ""}`
+      );
       pushSprayRow({
-        trigger: outcome.disease, action: `${outcome.decision.replace(/_/g, " ")} executed`, count: outcome.count,
+        trigger: outcome.disease,
+        action: outcome.precautionary
+          ? `precautionary ${outcome.decision.replace(/_/g, " ")} executed (inspect manually)`
+          : `${outcome.decision.replace(/_/g, " ")} executed`,
+        count: outcome.count,
         confidence: outcome.confidence, status: "Executed",
         recoveryDays: outcome.record?.recoveryDays, precautions: outcome.record?.precautions,
       });
@@ -3037,7 +3358,7 @@ export default function CropGuardianAI() {
         return;
       }
       handleDetection({
-        detected: leaf.decision !== "no_spray" && leaf.decision !== "manual_inspection",
+        detected: isSprayPathDecision(leaf.decision),
         count: payload.leaves.length,
         disease: leaf.disease,
         confidence: Math.round(leaf.confidence * 100),
@@ -3046,6 +3367,7 @@ export default function CropGuardianAI() {
         decision: leaf.decision,
         reasoning: leaf.reasoning,
         record: matchDiseaseRecord(leaf.disease),
+        ...advisoryFields(leaf),
       });
     },
     [handleDetection]

@@ -5,15 +5,16 @@ the model's 21.3M params) plus a plain-numpy classifier head, instead of the
 full Keras model -- this avoids needing the ~1GB TensorFlow framework on
 resource-constrained deployments (e.g. the Arduino UNO Q's Linux side), where
 only a few-MB TFLite interpreter is required. The head (GAP -> BatchNorm ->
-Dense(256, relu) -> Dense(10, softmax)) is small and shallow enough to run as
+Dense(256, relu) -> Dense(15, softmax)) is small and shallow enough to run as
 matrix multiplies; its exported weights are also what gradcam.py hand-derives
 the classifier gradient through, since TFLite is inference-only and can't
-backprop. See tools/export_tflite.py for how the .tflite/.npz artifacts here
-are produced from the original cropguardian_v2s_best.keras.
+backprop. tools/export_tflite.py produces the .tflite/.npz artifacts here from
+a trained .keras model (currently v3_ext, 15 classes).
 """
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -34,9 +35,9 @@ except ImportError:
 
 IMG_SIZE = 384
 
-# Alphabetical directory order used by tf.keras.utils.image_dataset_from_directory
-# during training (training/train_efficientnetv2s.py) -- label indices depend on
-# this exact order.
+# Label indices depend on this exact order: the 10 classes of the original v2s
+# model (alphabetical directory order), then the 5 added by the v3 retrain
+# (training/v3/common.py:CLASS_NAMES_V3).
 CLASS_NAMES = [
     "Tomato_Bacterial_spot",
     "Tomato_Early_blight",
@@ -48,10 +49,19 @@ CLASS_NAMES = [
     "Tomato__Tomato_YellowLeaf__Curl_Virus",
     "Tomato__Tomato_mosaic_virus",
     "Tomato_healthy",
+    "Tomato_Leaf_Miner",
+    "Tomato_Nutrient_Deficiency",
+    "Tomato_Spotted_Wilt_Virus",
+    "Tomato_Insect_Damage",
+    "Tomato_Cercospora_Leaf_Mold",
 ]
 
-DEFAULT_BACKBONE_PATH = get_project_root() / "artifacts" / "cropguardian_v2s_backbone.tflite"
-DEFAULT_HEAD_PATH = get_project_root() / "artifacts" / "cropguardian_v2s_head.npz"
+# Which exported model in artifacts/ the app runs. Start the API with
+# CROPGUARDIAN_MODEL=<name> to try another one; unset it to go back.
+DEFAULT_MODEL_NAME = "cropguardian_v3_ext"
+MODEL_NAME = os.environ.get("CROPGUARDIAN_MODEL") or DEFAULT_MODEL_NAME
+DEFAULT_BACKBONE_PATH = get_project_root() / "artifacts" / f"{MODEL_NAME}_backbone.tflite"
+DEFAULT_HEAD_PATH = get_project_root() / "artifacts" / f"{MODEL_NAME}_head.npz"
 
 
 @dataclass
@@ -114,6 +124,8 @@ class Predictor:
         self._input_detail = self.interpreter.get_input_details()[0]
         self._output_detail = self.interpreter.get_output_details()[0]
         self.head = HeadWeights(head_path)
+        if self.head.w2.shape[1] != len(CLASS_NAMES):
+            raise ValueError(f"{head_path} has {self.head.w2.shape[1]} classes but CLASS_NAMES has {len(CLASS_NAMES)}")
 
     def preprocess(self, image: Image.Image) -> np.ndarray:
         image = image.convert("RGB").resize((IMG_SIZE, IMG_SIZE))

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Per-pathogen optimal-condition and economic parameters for pipeline/cadri_engine.py's Er(d)/CADRI/EIL calculations.",
+    "description": "Per-class category/action plus, for classes that drive sprays, the optimal-condition and economic parameters for pipeline/cadri_engine.py's Er(d)/CADRI/EIL calculations.",
     "units": {
       "mu_temp / sigma_temp": "degrees Celsius (DHT22)",
       "mu_humidity / sigma_humidity": "percent relative humidity (DHT22)",
@@ -10,10 +10,18 @@
       "D": "yield-loss fraction per unit infection severity (relative scale across diseases, not independently measured)",
       "K": "treatment efficacy, 0 (no cure) to 1 (fully controllable)"
     },
-    "disclaimer": "Values are literature-informed estimates for a decision-support prototype (typical optimal ranges from tomato plant-pathology sources), not calibrated agronomic constants from field trials on this specific farm/region. Keys are the exact class names emitted by src/cropguardian/inference/predictor.py:CLASS_NAMES."
+    "fields": {
+      "category": "fungal | bacterial | viral | pest | abiotic | healthy",
+      "action": "spray = CADRI/EIL spray decision; advisory = no spray, show the advisory block (CADRI/EIL never computed); none = healthy, no action",
+      "high_harm": "true = can trigger a precautionary light spray when it is the runner-up (top-2) behind an advisory class; see PRECAUTION_* in pipeline/cadri_engine.py",
+      "advisory": "advisory classes only: finding (one line), why_no_spray (one line), recommended_action (1-3 steps)"
+    },
+    "disclaimer": "Values are literature-informed estimates for a decision-support prototype (typical optimal ranges from tomato plant-pathology sources), not calibrated agronomic constants from field trials on this specific farm/region. Keys are the exact class names the classifier emits: the 15 in src/cropguardian/inference/predictor.py:CLASS_NAMES. The mu/sigma/w/D/K of advisory classes are kept for reference only -- the engine never uses them for a decision."
   },
   "diseases": {
     "Tomato_Bacterial_spot": {
+      "category": "bacterial", "action": "spray", "high_harm": false,
+      "_note": "action 'spray' assumes the tank holds a copper-based spray that controls Xanthomonas; set action to 'advisory' (and add an advisory block) if it doesn't.",
       "mu_temp": 28, "sigma_temp": 4,
       "mu_humidity": 85, "sigma_humidity": 10,
       "mu_soil": 65, "sigma_soil": 15,
@@ -22,6 +30,7 @@
       "D": 0.65, "K": 0.55
     },
     "Tomato_Early_blight": {
+      "category": "fungal", "action": "spray", "high_harm": true,
       "mu_temp": 26, "sigma_temp": 4,
       "mu_humidity": 85, "sigma_humidity": 12,
       "mu_soil": 55, "sigma_soil": 15,
@@ -30,6 +39,8 @@
       "D": 0.55, "K": 0.75
     },
     "Tomato_Late_blight": {
+      "category": "fungal", "action": "spray", "high_harm": true,
+      "_note": "Phytophthora infestans is an oomycete, grouped with the fungal (fungicide-sprayed) classes here.",
       "mu_temp": 18, "sigma_temp": 4,
       "mu_humidity": 92, "sigma_humidity": 6,
       "mu_soil": 70, "sigma_soil": 12,
@@ -38,6 +49,7 @@
       "D": 0.95, "K": 0.70
     },
     "Tomato_Leaf_Mold": {
+      "category": "fungal", "action": "spray", "high_harm": false,
       "mu_temp": 22, "sigma_temp": 4,
       "mu_humidity": 88, "sigma_humidity": 8,
       "mu_soil": 60, "sigma_soil": 15,
@@ -46,6 +58,7 @@
       "D": 0.30, "K": 0.80
     },
     "Tomato_Septoria_leaf_spot": {
+      "category": "fungal", "action": "spray", "high_harm": false,
       "mu_temp": 22, "sigma_temp": 4,
       "mu_humidity": 86, "sigma_humidity": 8,
       "mu_soil": 62, "sigma_soil": 15,
@@ -54,6 +67,16 @@
       "D": 0.45, "K": 0.75
     },
     "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "category": "pest", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Spider mite feeding damage (tiny pale specks on the leaf, sometimes fine webbing).",
+        "why_no_spray": "Spider mites are pests, not an infection, so the fungicide in the spray tank won't control them.",
+        "recommended_action": [
+          "Check the undersides of leaves for mites and fine webbing.",
+          "Spray the leaves with water and raise humidity around the plants; mites thrive in hot, dry air.",
+          "If the infestation spreads, use an appropriate pest control such as a neem-based product."
+        ]
+      },
       "mu_temp": 30, "sigma_temp": 4,
       "mu_humidity": 45, "sigma_humidity": 15,
       "mu_soil": 35, "sigma_soil": 15,
@@ -62,6 +85,7 @@
       "D": 0.40, "K": 0.70
     },
     "Tomato__Target_Spot": {
+      "category": "fungal", "action": "spray", "high_harm": false,
       "mu_temp": 28, "sigma_temp": 4,
       "mu_humidity": 88, "sigma_humidity": 8,
       "mu_soil": 60, "sigma_soil": 15,
@@ -70,6 +94,16 @@
       "D": 0.50, "K": 0.70
     },
     "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "category": "viral", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Signs of tomato yellow leaf curl virus (yellowing, upward-curling leaves, stunted growth).",
+        "why_no_spray": "No spray cures a virus; this one is spread by whiteflies.",
+        "recommended_action": [
+          "Remove and destroy the infected plant.",
+          "Control whiteflies with yellow sticky traps and neem-based products.",
+          "Check neighbouring plants for leaf curling and whiteflies."
+        ]
+      },
       "mu_temp": 30, "sigma_temp": 4,
       "mu_humidity": 55, "sigma_humidity": 15,
       "mu_soil": 50, "sigma_soil": 15,
@@ -78,6 +112,16 @@
       "D": 0.85, "K": 0.15
     },
     "Tomato__Tomato_mosaic_virus": {
+      "category": "viral", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Signs of tomato mosaic virus (light and dark green mottling on the leaves).",
+        "why_no_spray": "No spray cures a virus; this one spreads by contact through hands, tools and plant sap.",
+        "recommended_action": [
+          "Remove and destroy the infected plant (do not compost it).",
+          "Disinfect tools and wash hands before touching other plants.",
+          "Watch neighbouring plants for the same mottling."
+        ]
+      },
       "mu_temp": 25, "sigma_temp": 6,
       "mu_humidity": 70, "sigma_humidity": 20,
       "mu_soil": 60, "sigma_soil": 20,
@@ -86,12 +130,84 @@
       "D": 0.55, "K": 0.10
     },
     "Tomato_healthy": {
+      "category": "healthy", "action": "none", "high_harm": false,
       "mu_temp": 23, "sigma_temp": 5,
       "mu_humidity": 70, "sigma_humidity": 15,
       "mu_soil": 60, "sigma_soil": 15,
       "mu_air": 450, "sigma_air": 100,
       "w_temp": 0.25, "w_humidity": 0.25, "w_soil": 0.25, "w_air": 0.25,
       "D": 0.0, "K": 0.0
+    },
+    "Tomato_Leaf_Miner": {
+      "category": "pest", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Leaf miner damage (winding pale tunnels inside the leaf).",
+        "why_no_spray": "Leaf miners are insect larvae inside the leaf, not an infection, so fungicide won't help.",
+        "recommended_action": [
+          "Remove and destroy leaves with mines.",
+          "Hang yellow sticky traps to catch the adult flies.",
+          "If damage spreads, use an appropriate pest control such as a neem-based product."
+        ]
+      }
+    },
+    "Tomato_Nutrient_Deficiency": {
+      "category": "abiotic", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Leaf colour change consistent with a nutrient deficiency, not a disease.",
+        "why_no_spray": "Nothing infectious to treat: the colour change comes from a nutrient shortage, which a spray won't fix.",
+        "recommended_action": [
+          "Check the fertiliser schedule and when the plants were last fed.",
+          "Check soil moisture and drainage, since poor uptake causes the same symptoms.",
+          "Consider a soil test to find which nutrient is short."
+        ]
+      }
+    },
+    "Tomato_Spotted_Wilt_Virus": {
+      "category": "viral", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Signs of tomato spotted wilt virus (bronze or ring-shaped spots, wilting).",
+        "why_no_spray": "No spray cures a virus; this one is spread by thrips.",
+        "recommended_action": [
+          "Remove and destroy the infected plant.",
+          "Control thrips with blue or yellow sticky traps and by clearing weeds that host them.",
+          "Check neighbouring plants for the same spots."
+        ]
+      }
+    },
+    "Tomato_Insect_Damage": {
+      "category": "pest", "action": "advisory", "high_harm": false,
+      "advisory": {
+        "finding": "Insect feeding damage (holes or chewed leaf edges).",
+        "why_no_spray": "This is insect feeding, not an infection, so fungicide won't help.",
+        "recommended_action": [
+          "Inspect the undersides of leaves and nearby plants for the insects causing it.",
+          "Remove heavily damaged leaves.",
+          "If the infestation spreads, use an appropriate pest control such as a neem-based product."
+        ]
+      }
+    },
+    "Tomato_Cercospora_Leaf_Mold": {
+      "category": "fungal", "action": "spray", "high_harm": false,
+      "_pathogen": "Pseudocercospora fuligena (syn. Cercospora fuligena), black leaf mold",
+      "mu_temp": 27, "sigma_temp": 4,
+      "mu_humidity": 93, "sigma_humidity": 5,
+      "mu_soil": 65, "sigma_soil": 15,
+      "mu_air": 560, "sigma_air": 100,
+      "w_temp": 0.30, "w_humidity": 0.50, "w_soil": 0.10, "w_air": 0.10,
+      "D": 0.35, "K": 0.70,
+      "_sources": {
+        "mu_temp": "source: mycelial growth optimum 26 C, no growth at 34 C (Hartman et al., Plant Disease 75:1060, 1991); incubation/latent periods shortest at 28-28.5 C vs 20-24 C (Mersha, Zhang & Hau, Eur. J. Plant Pathol. 138:39-49, 2014). 27 C = midpoint.",
+        "sigma_temp": "estimate: 4 C puts 34 C (no growth) at ~0.2 of the peak match, same width as the other fungal entries.",
+        "mu_humidity": "source: conidia germinate at 91-93.5% RH but not at or below 84.5% RH; free water is best (Hartman et al. 1991; Chu Trung Kien, IAS Vietnam, Tien Giang black leaf mold study). AVRDC/WorldVeg fact sheet: spores do not germinate below 85% RH.",
+        "sigma_humidity": "estimate: 5% puts 84.5% RH (no germination) at ~0.24 of the peak match.",
+        "mu_soil": "estimate: no published soil-moisture link for this foliar pathogen; same range as the other humid-leaf fungal entries.",
+        "sigma_soil": "estimate: same as other fungal entries.",
+        "mu_air": "estimate: MQ135 reading has no pathogen-specific meaning; copied from Tomato_Leaf_Mold.",
+        "sigma_air": "estimate: copied from Tomato_Leaf_Mold.",
+        "weights": "estimate: humidity weighted highest (0.50) because the RH threshold is the best-documented driver; temperature 0.30; soil and air 0.10 each.",
+        "D": "source-anchored estimate: 30.6% yield loss over the two peak epidemic periods and ~1.05% marketable-yield loss per 1% severity in Thai greenhouses (Mersha, Zhang & Hau, J. Phytopathol. 162:158-169, 2014); up to 32% lower yield in Taiwan (Hartman & Wang, Plant Disease 76:462, 1992). Losses of 40-60% are also cited for susceptible cultivars (Wang et al. 1996, via the CDFA pest rating), so 0.35 may be low for those. Set slightly above Tomato_Leaf_Mold (0.30) on this file's relative scale.",
+        "K": "source-anchored estimate: two mancozeb sprays reduced severity by 71.6% in peak epidemics (Mersha, Zhang & Hau, J. Phytopathol. 162:158-169, 2014); a companion study by Mersha & Hau reported 60-90%."
+      }
     }
   }
 }
