@@ -54,7 +54,7 @@ The total is capped at 0.6, so stress can never fully explain a disease away. Ra
 | Field Late Blight, 15 photos, old → new method | 16% → 56% |
 | Bangladesh Late Blight, 15 photos, old → new | 34% → 53% |
 | Discolouration measured on healthy leaves | 3–5% |
-| Stress score in the "dry" demo | 0.35 (47 hours above 35 °C) |
+| Stress score in the "dry" demo | 0.35 (about 45 hours above 35 °C; read the exact number off the screen, it changes with the start time) |
 
 **Source:** Grad-CAM is a published method (Selvaraju et al., 2017). The stress thresholds and weights are our own engineering estimates.
 
