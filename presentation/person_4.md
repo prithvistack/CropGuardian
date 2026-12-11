@@ -66,7 +66,7 @@ You upload a photo and, usually within a second or two, the dashboard shows the 
 
 ## 6. Your demo moment
 
-Start the app before the presentation, from the `CropGuardianAI-improved` folder on the demo laptop (these notes describe that version):
+Start the app before the presentation, from the project folder on the demo laptop:
 
 ```
 bash scripts/start_demo.sh dry
