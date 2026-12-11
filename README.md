@@ -35,7 +35,7 @@ A parallel, independent flat-threshold engine (`pipeline/warehouse_engine.py`) w
 - **Actuation**: decisions are translated into spray/fan commands and sent to the rover's microcontroller over a serial bridge, with per-tier cooldowns to avoid re-triggering a spray on every sensor report.
 - **Dashboard**: a React SPA (`cropguardian/`) serves as the operator UI — live sensor readings, manual photo upload, camera-feed analysis, rover driving controls, spray history, and a disease library.
 
-Changes backed by published sources are listed in [IMPROVEMENTS.md](IMPROVEMENTS.md). Speaker notes for a four-person presentation are in [presentation/PRESENTATION.md](presentation/PRESENTATION.md).
+Changes backed by published sources are listed in [IMPROVEMENTS.md](IMPROVEMENTS.md). Speaker notes for a four-person presentation are in [PRESENTATION.md](PRESENTATION.md).
 
 ## Repository structure
 
