@@ -19,6 +19,14 @@ The classification result is considered alongside readings from the connected se
 5. **Spray Decision:** The CADRI/EIL engine uses the prediction, severity score, and sensor readings to choose between no spray, light spray, moderate spray, full spray, or manual inspection.
 6. **Rover Control:** The backend sends commands to an Arduino UNO Q, which handles the rover's movement and spraying.
 
+Rover Control
+
+The rover can be driven through the website using a mobile phone, much like a remote-controlled car. The dashboard provides controls for moving it forward, backward, left, and right, as well as stopping it. The same rover is used for the spraying system.
+
+Offline Disease Detection
+
+The disease detection pipeline can run locally without an internet connection. Once the required models and dependencies are available on the system, images can be processed and classified without relying on an external AI service or cloud inference.
+
 ## Model Performance
 
 The current classifier uses EfficientNetV2-S with a 384 × 384 input size and 15 classes.
